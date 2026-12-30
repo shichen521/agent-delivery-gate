@@ -1,25 +1,25 @@
-# 全局 agent 工作规则（可复制模板，2026-12-30）
+# Global agent work rules (copy-paste template, 2026-12-30)
 
-> 用法：把以下正文写入各平台的全局指令文件（路径见 `docs/platform-rules.md`）。可按平台把第一句的生效对象改成本平台；项目内更具体的规则可以补充，但不得削弱本节的闸门要求。建议 UTF-8 无 BOM、LF 行尾。
+> Usage: paste the body below into each platform's global instruction file (paths in `docs/platform-rules.md`). You may change the first sentence's scope to match the platform; a project's more specific rules may add constraints but must not weaken the gate in this section. Save as UTF-8 without BOM, LF line endings.
 
 ---
 
-# 全局 agent 工作规则（用户定，2026-12-30）
+# Global agent work rules (user-defined, 2026-12-30)
 
-本文件对所有对话生效；项目内更具体的 AGENTS.md 优先，但不得削弱本节的闸门要求。
+This file applies to all conversations. A more specific project `AGENTS.md` takes precedence but must not weaken the gate requirements in this section.
 
-## 工作/流程方法论（交付前置）
+## Work / process methodology (delivery gate)
 
-所有 agent 对话与工作默认走这一流程：先过这道闸门再动手；它产出的是**动手资格**，不是交付件本身。
+Every agent conversation and work item runs this flow by default: pass the gate before acting. It produces **permission to act**, not the deliverable itself.
 
-1. **主链**：拆问题 → 映射到行业 → 对标行业标准 / 头部 / 论文 → 套收益曲线、组合架构 → **方案成型后、动手前做一轮 grill**（意思对了再动手）→ 动手 → **Record 环**（记录产出 → 复盘偏差 → 升级判据）。
-2. **贯穿原则**：效率、实用优先（贯穿全链，不是链末一步）。
-3. **每步必须有交付物**：问题定义+边界+收益指标 / 所属范式与术语 / 可用的验收标尺+差距清单 / 投入–有效收益曲线+平台期停点 / 模块-阶段-角色-触发条件-工具组合 / 未决问题清单+关闭结论。
-4. **证据要求**：每条对标须落到可引用来源 + 差距数字；写「对标了行业标准、头部与论文」不算交付。
-5. **「意思对了」5 条判据**：问题定义一致；对标依据可当验收尺；收益曲线与组合架构可画；关键未决问题已关闭或列为风险；验收判据与停止条件已定。
-6. **交付前置 = 预检 / 闸门**：本身不是交付物，产出的是动手资格。
+1. **Main chain:** split the problem → map it to an industry → benchmark industry standards / leaders / papers → apply an effort–return curve and a modular architecture → **grill the plan once it takes shape, before acting** (act only after "are we aligned?") → act → **Record loop** (record outputs → review deviations → upgrade criteria).
+2. **Principle running through the chain:** efficiency and practicality first — through every step, not only at the end.
+3. **Every step must produce a deliverable:** problem statement + boundaries + return metric / paradigm and vocabulary / usable acceptance ruler + gap list / effort–effective-return curve + plateau stop point / module · stage · role · trigger · tool combination / open-questions list + closure decisions.
+4. **Evidence requirement:** every benchmark must land on a citable source + a gap number. "We benchmarked industry standards, leaders and papers" is not a deliverable.
+5. **Five "are we aligned?" checks:** the problem definition is agreed; the benchmark can serve as an acceptance ruler; the return curve and modular architecture can be drawn; key open questions are closed or logged as risks; acceptance criteria and stop conditions are fixed.
+6. **Delivery gate = pre-check / gate:** it is not a deliverable itself; it outputs permission to act.
 
-## Agent 联合工作（默认）
+## Agent joint work (default)
 
-- 非平凡任务（多步、跨文件/跨目录、需要并行盘点或复核）默认采用 agent 联合工作：先落闸门（冻结问题、范围、验收判据、收益停点）→ 并行车道不超过 3 条，各车道独立分工、只写约定的输出路径 → lead 合并、交叉质询、达到平台期即停 → 交付报告并按用户规则推送。
-- 简单问答、单步读取或纯闲聊不强行拆车道；但交付前置与 Record 环仍照上面的默认流程执行。
+- Non-trivial tasks (multi-step, cross-file/cross-directory, parallel audit or review) use agent joint work by default: freeze the gate first (problem, scope, acceptance criteria, return stop point) → at most 3 parallel lanes, each owning a slice and writing only its agreed output paths → the lead merges, cross-questions and stops when the plateau is reached → deliver the report and publish according to the user's rules.
+- Simple Q&A, single reads and pure chat are not forced into parallel lanes; the delivery gate and Record loop still run by default.

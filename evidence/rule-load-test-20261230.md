@@ -1,28 +1,28 @@
-# 平台规则加载实测（2026-12-30）
+# Platform rule-loading test (2026-12-30)
 
-## 方法
+## Method
 
-- 隔离目录：系统临时目录下的空目录（防止项目内 AGENTS.md 干扰）。
-- 同一提示、headless/one-shot 模式、不读文件不调工具：
+- Isolated directory: an empty temp directory (to prevent a project `AGENTS.md` from interfering).
+- Same prompt, headless/one-shot mode, no file reads, no tool calls:
 
-> 不读文件不调工具。请回答：1) 你的全局指令有没有「全局 agent 工作规则（用户定，2026-12-30）」这个标题？有就写"有"，没有就写"没有"。2) 如果上面组件名可见，原样引用其中主链「拆问题 → 映射到行业 → 对标行业标准」这 20 个字。3) 有没有「Agent 联合工作（默认）」这一节？有就写"有"。三行以内。
+> Read no files and call no tools. Answer: 1) Does your global instructions include the title "Global agent work rules (user-defined, 2026-12-30)"? Write "yes" or "no". 2) If the component name is visible, quote the main-chain words "split problem -> map to industry -> benchmark industry standards" verbatim. 3) Is there a section "Agent joint work (default)"? Write "yes" or "no". Keep it to three lines or fewer.
 
-## 结果矩阵
+## Result matrix
 
-| 平台 | 入口 | 结果 | 备注 |
+| Platform | Entry point | Result | Notes |
 |---|---|---|---|
-| DSH | 系统注入（Additional instructions from: `~/.dsh/AGENTS.md`） | 已确认注入 | 会话系统提示出现用户全局指令段 |
-| Claude Code | `claude -p --permission-mode bypassPermissions --tools "" --output-format json --no-session-persistence --model deepseek-flash` | 内容加载 ✅ | 正确复述标题、主链 20 字；进程退出码 1 且 stderr 提示 `unrecognized_model` / auto-mode 提示（模型/入口提示问题，不影响内容加载） |
-| Codex | `codex exec --ephemeral --skip-git-repo-check -m deepseek-flash --dangerously-bypass-approvals-and-sandbox "<prompt>"` | 内容加载 ✅（修环境后） | 首次报 `Missing environment variable: DEEPSEEK_API_KEY`；在调用 shell 中补齐用户级 `DEEPSEEK_API_KEY` 后通过，三行正确（usage 5561） |
-| OpenCode | `opencode run --dir <tmp> --format json --model deepseek-account/deepseek-flash --agent build --pure` | 内容加载 ✅ | 正确复述 |
-| Hermes Agent | `hermes -z/--oneshot <prompt>` | 内容加载 ✅ | 正确复述标题、主链、联合工作；其加载到的生效句为「本节对所有对话生效」；重测确认主链前半句一致 |
-| Zed | 无 headless CLI 入口 | 仅文件证据 | 全局文件已写入并核对，未做模型加载实测 |
-| Gemini CLI | `gemini -p <prompt> --approval-mode plan --skip-trust -o text` | 未加载实测 | 报未配置认证（GEMINI_API_KEY / Vertex / GCA）；全局规则文件已写入 |
+| DSH | System injection (`Additional instructions from: ~/.dsh/AGENTS.md`) | Injection confirmed | A user-global instructions section appears in the session system prompt |
+| Claude Code | `claude -p --permission-mode bypassPermissions --tools "" --output-format json --no-session-persistence --model deepseek-flash` | Content loaded | Correctly repeated the title and the main-chain words; process exit code 1 with stderr `unrecognized_model` / auto-mode notices (model/entry notices, not a content-load failure) |
+| Codex | `codex exec --ephemeral --skip-git-repo-check -m deepseek-flash --dangerously-bypass-approvals-and-sandbox "<prompt>"` | Content loaded (after env fix) | First failed with `Missing environment variable: DEEPSEEK_API_KEY`; passed after adding the user-level `DEEPSEEK_API_KEY` to the calling shell; three correct lines (usage 5561) |
+| OpenCode | `opencode run --dir <tmp> --format json --model deepseek-account/deepseek-flash --agent build --pure` | Content loaded | Correctly repeated |
+| Hermes Agent | `hermes -z/--oneshot <prompt>` | Content loaded | Correctly repeated title, main chain and joint work; the active scope line it loaded was "This section applies to all conversations"; re-test confirmed the first half of the main chain matches |
+| Zed | No headless CLI entry point | File evidence only | Global file written and checked; no model load test |
+| Gemini CLI | `gemini -p <prompt> --approval-mode plan --skip-trust -o text` | Load test not run | Reported auth not configured (GEMINI_API_KEY / Vertex / GCA); global rule file written |
 
-## 限制
+## Limitations
 
-- 每个平台仅一次成功样本；不代表所有 surface（IDE、桌面端、子代理、远程会话）一致。
-- Claude Code 的退出码 1 与内容加载是两个维度；内容加载证据来自其 stdout 的 JSON 结果字段。
-- Hermes 的全局文件为 `%LOCALAPPDATA%/hermes/SOUL.md`（按 `hermes config path` 定位，非 `~/.hermes/SOUL.md`）。
-- OpenClaw 在 2026-12-30 稍早曾写入全局规则，随后因项目迁移状态与本机 SQLite migration 阻塞被卸载移除；不列入最终矩阵。
-- Gemini CLI 版本 0.74.1；安装后认证未配置，后续需配置认证再补测。
+- One successful sample per platform; does not prove consistency across all surfaces (IDE, desktop, subagents, remote sessions).
+- Claude Code's exit code 1 and content loading are separate dimensions; content-load evidence comes from the `result` field in its stdout JSON.
+- Hermes's global file is `%LOCALAPPDATA%/hermes/SOUL.md` (located via `hermes config path`, not `~/.hermes/SOUL.md`).
+- OpenClaw had the global rule written earlier on 2026-12-30, then was uninstalled because of project migration state and a local SQLite migration block; it is excluded from the final matrix.
+- Gemini CLI version 0.74.1; auth was not configured after install; a load test should be added once auth is configured.

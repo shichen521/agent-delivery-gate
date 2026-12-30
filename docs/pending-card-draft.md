@@ -1,34 +1,39 @@
-## 场景
-把「工作/流程方法论（交付前置）」提纲落成跨项目全局默认闸门（AGENTS.md），并把总库 70015 L5 推荐池 13 套（V4-4 5 套 24 卡 / V6 8 套 26 卡 × 6 环）保留为候选骨架库、附一张 13 套×变体卡对照表；收尾走 Record 环。
+## Scenario
 
-## 步骤
-1. **先冻结口径与验收清单**：动手前把验收清单写进对话或 `.scratch/` 一页，逐项写「怎么验证」；中途改口径必须记一行（改了哪条、为什么）。
-2. 先判「同一层还是不同层」（13 套 = 交付内容方案，闸门 = 使用前置），再做机器口径复核：20 标准关键词字典跑提纲 = 2/20（不是估 5–8/20）；diversity = 去重来源库数/6 封顶（lib_n 12–15），不是「13 个原始库」。
-3. 写全局规则只写通用条款，不带批次路径、样例号、默认答案，用户确认后才写（第 7 条「首选 i=28197」被用户删除）。
-4. 派生表：生成器 `tmp/gen_l5_variant_table.py` → 确定性重跑逐字节一致 → md5 → 推平板 → 远端 md5 核对；**稳定产物以 `总库/词库/合并-70015-L5-20261230/13套×变体卡对照表-20261230.md` 为准**（`tmp/` 可能被清理）；表按 V4-4 5 套 / V6 8 套分组，标 J01 硬分界与 28197 平局说明。
-5. 常驻断言并入现有 test 函数（`test_md_and_verify_script`，不新增函数；2026-12-30 快照为 68 passed / 69 entries）；全链重跑 pytest 总库 / verify_70015_l5 / verify_library。
-6. Record 环：验收打勾（≥2 独立证据）→ 记录产出 → 复盘偏差 → 升级判据（8 条）→ 平台期判定（写明口径）→ 推送回执 → 三选一。
+Turn the "Work / process methodology (delivery gate)" outline into a cross-project global default gate (`AGENTS.md`), keep the 13 sets from the 70015 L5 recommendation pool (V4-4: 5 sets × 24 cards / V6: 8 sets × 26 cards × 6 rings) as a candidate skeleton library, add a 13-set × variant-card comparison table, and close with a Record loop.
 
-## 判据
-- **先冻结口径与验收清单**：动手前把验收清单（含每项怎么验证）写进对话或 `.scratch/` 一页；中途改口径必须记一行。
-- 验收每项 ≥2 条独立证据（命令 + 数字 + MD5），没过的项写 ✘ 不写完成。
-- 负例验证：篡改表的 tb 排名 / 含 J01 格 / 反向索引 H08 套数 → 断言必须失败。
-- 平台期判据写明口径：「边际收益不再上升」（序列 0→2→0→2→1→0，R6 归零即停）与「连续两轮 delta < ε（ε=0.5, patience=2）」不混用。
-- 推送前 `adb devices` + `adb mdns services`；手机不在线记未达，不写「已推全量」。
-- 三选一按「最弱环是否补上 + 闸门 5 条判据是否有效」给结论，不按时间到点硬收。
+## Steps
 
-## 坑
-- 全局规则里写死批次路径与样例号（「首选 i=28197」）→ 批次更新后过期，被用户删。
-- 把估算数字（5–8/20）写进文件 → 必须跑字典/JSON 口径。
-- 把 diversity 1.0 说成「13 个原始库」→ 实为去重来源库/6 封顶，lib_n 12–15。
-- 说 13 套「没有 Record/复盘环」→ L5 R5 已有平台期复盘，真正缺的是执行后回流（记录产出 → 复盘偏差 → 升级判据）。
-- 把 J01 列进 28197 → J01 是 V4-4/V6 硬分界（V4-4 全不含、V6 全含）。
-- patch 工具把两行 CRLF 归一为 LF（无内容变化）；行数用 split("\n") 报会与 Get-Content 差 1。
-- 新增 test 函数会把 68 变 69，牵动 handoff / zip / 库登记。
+1. **Freeze definitions and the acceptance checklist first:** before acting, write the checklist in the conversation or a one-page `.scratch/` file, with "how to verify" for each item; any mid-flight change of definition must be logged (which item, why).
+2. First decide "same layer or different layers" (13 sets = delivery-content options, gate = pre-use prerequisite), then run a machine-rubric review: the 20-standard keyword dictionary scores the outline at 2/20 (not the estimated 5–8/20); diversity = distinct source libraries / 6, capped (`lib_n` 12–15), not "13 raw libraries".
+3. Global rules contain only general clauses, no batch paths, example IDs or default answers; write only after user confirmation (item 7 "prefer i=28197" was deleted by the user).
+4. Derived table: generator `tmp/gen_l5_variant_table.py` → deterministic rerun byte-identical → md5 → push to tablet → remote md5 check; **the stable artifact is `library/lexicon/merged-70015-L5-20261230/13-sets-variant-table-20261230.md`** (`tmp/` may be cleaned); group by V4-4 5 sets / V6 8 sets, mark the J01 hard split and the 28197 tie note.
+5. Permanent assertions go inside the existing test function (`test_md_and_verify_script`, no new function; 2026-12-30 snapshot: 68 passed / 69 entries); rerun the full chain: pytest library / verify_70015_l5 / verify_library.
+6. Record loop: acceptance ticks (at least 2 independent evidence items) → record outputs → review deviations → upgrade criteria (8 items) → plateau call (state the rubric) → push receipt → three-way decision.
 
-## 边界
-- 闸门只管「动手前方向是否问对」，不替代总库/词库产物规范（`库标准-v1.md`）。AGENTS.md 第 55 行 2026-12-30 起适用范围为「所有 agent 工作默认走这一流程」。
-- 13 套只覆盖 L5 Jaccard 0.8 档（0.75/0.85/0.9 为 6/23/41 套）；变体卡是差异不是场景标签，匹配键是最弱环。
-- i=28197 是 64 套并列最高分（0.729583）的平局代表（按 i 升序取 1），非唯一最优。
-- 「68 passed / 69 entries」为 2026-12-30 快照，之后计数以当日 pytest / verify_library 输出为准。
-- 本卡仅为五段式蒸馏，状态 pending，审批归用户。
+## Criteria
+
+- **Freeze definitions and the acceptance checklist first:** before acting, write the acceptance checklist (with how to verify each item) in the conversation or a one-page `.scratch/` file; any mid-flight change must be logged.
+- Each acceptance item needs at least 2 independent evidence items (command + number + MD5); a failed item is marked ✘, not "done".
+- Negative tests: tamper with the table's tb rank, the J01 cell and the reverse-index H08 count → assertions must fail.
+- State the plateau rubric explicitly: "marginal return stops rising" (sequence 0→2→0→2→1→0; stop when R6 returns 0) and "two consecutive rounds delta < ε (ε=0.5, patience=2)" are not mixed.
+- Before pushing: `adb devices` + `adb mdns services`; if the phone is offline, log "not met", never "all pushed".
+- The three-way decision is based on "is the weakest ring covered + do the gate's five criteria work", not on a fixed clock.
+
+## Pitfalls
+
+- Hard-coding batch paths and example IDs in the global rule ("prefer i=28197") → expires after the batch updates; deleted by the user.
+- Writing an estimated number (5–8/20) into a file → must run the dictionary/JSON rubric.
+- Calling diversity 1.0 "13 raw libraries" → actually distinct source libraries / 6, capped; `lib_n` 12–15.
+- Saying the 13 sets "have no Record/review ring" → L5 R5 already has the plateau review; what is missing is the post-execution feedback loop (record outputs → review deviations → upgrade criteria).
+- Listing J01 under 28197 → J01 is the V4-4/V6 hard split (V4-4 none, V6 all).
+- The patch tool normalized two CRLF lines to LF (no content change); line counts from `split("\n")` can differ by 1 from Get-Content.
+- A new test function changes 68 to 69 and touches handoff / zip / library registry.
+
+## Boundaries
+
+- The gate only checks whether the pre-action direction is right; it does not replace the library/lexicon artifact standard (`library-standard-v1.md`). Since 2026-12-30, `AGENTS.md` line 55 applies to "all agent work runs this flow by default".
+- The 13 sets cover only the L5 Jaccard 0.8 tier (0.75/0.85/0.9 give 6/23/41 sets); variant cards are differences, not scenario labels; the match key is the weakest ring.
+- `i=28197` is one tie representative of 64 sets sharing the top score 0.729583 (rank 1 by ascending i), not a unique best.
+- "68 passed / 69 entries" is the 2026-12-30 snapshot; later counts follow that day's pytest / verify_library output.
+- This card is a five-part distillation only; status is pending; approval belongs to the user.

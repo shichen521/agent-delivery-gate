@@ -1,43 +1,43 @@
-# 闸门 · <任务名 / 日期>
+# Gate · <task name / date>
 
-> 动手前填写；填写并做完一轮 grill 后才允许动手。产出的是动手资格，不是交付件本身。
+> Fill this before acting. You may act only after the gate is complete and one grill pass is done. It outputs permission to act, not the deliverable itself.
 
-## 1 · 问题定义与边界
-- 目标：
-- 输入与范围：
-- 不做什么（边界）：
-- 收益指标（可验证）：
+## 1 · Problem statement and boundaries
+- Goal:
+- Inputs and scope:
+- Out of scope (boundaries):
+- Return metric (verifiable):
 
-## 2 · 所属范式与术语（映射到行业）
-- 行业/领域：
-- 可对标对象（标准 / 头部 / 论文）：
+## 2 · Paradigm and vocabulary (map to an industry)
+- Industry / domain:
+- Benchmark targets (standards / leaders / papers):
 
-## 3 · 五件交付物（逐项）
-1. 问题定义 + 边界 + 收益指标：
-2. 所属范式与术语：
-3. 可用的验收标尺 + 差距清单：
-4. 投入–有效收益曲线 + 平台期停点：
-5. 模块-阶段-角色-触发条件-工具组合：
-6. 未决问题清单 + 关闭结论：
+## 3 · Six deliverables (one by one)
+1. Problem statement + boundaries + return metric:
+2. Paradigm and vocabulary:
+3. Usable acceptance ruler + gap list:
+4. Effort–effective-return curve + plateau stop point:
+5. Module · stage · role · trigger · tool combination:
+6. Open-questions list + closure decisions:
 
-## 4 · 对标证据（来源 + 差距数字）
-| 对标对象 | 来源（可引用） | 差距数字 | 可否当验收尺 |
-|---|---|---:|---|
+## 4 · Benchmark evidence (source + gap number)
+| Benchmark target | Source (citable) | Gap number | Can it serve as an acceptance ruler? |
+|---|---|---|---:|
 |  |  |  |  |
 
-## 5 · 收益曲线与平台期停点
-- 指标与量法：
-- ε（边际收益阈值）/ patience（连续几轮）/ 数据点：
-- 停点规则：
+## 5 · Return curve and plateau stop point
+- Metric and measurement:
+- ε (marginal-return threshold) / patience (consecutive rounds) / data points:
+- Stop rule:
 
-## 6 · grill 与「意思对了」5 条判据
-- [ ] 问题定义一致
-- [ ] 对标依据可当验收尺
-- [ ] 收益曲线与组合架构可画
-- [ ] 关键未决问题已关闭或列为风险
-- [ ] 验收判据与停止条件已定
+## 6 · Grill and the five "are we aligned?" checks
+- [ ] Problem definition is agreed
+- [ ] Benchmark basis can serve as an acceptance ruler
+- [ ] Return curve and modular architecture can be drawn
+- [ ] Key open questions are closed or logged as risks
+- [ ] Acceptance criteria and stop conditions are fixed
 
-## 7 · 验收判据 / 停止条件 / 三选一
-- 验收判据（≥3 条独立证据）：
-- 停止条件：
-- 平台期到达时：继续 / 降级 / 停
+## 7 · Acceptance criteria / stop conditions / three-way decision
+- Acceptance criteria (at least 3 independent pieces of evidence):
+- Stop conditions:
+- When the plateau is reached: continue / downgrade / stop

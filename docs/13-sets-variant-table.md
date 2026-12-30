@@ -1,76 +1,76 @@
-# 13 套 × 变体卡对照表 · 总库 70015 L5 推荐池
+# 13 sets × variant-card comparison table · 70015 L5 recommendation pool
 
-- 生成日期：2026-12-30｜生成器：`tmp/gen_l5_variant_table.py`（可重跑，结果确定）
-- 数据源：`总库/词库/合并-70015-L5-20261230/合并-70015-L5-20261230.json`（`recommended.rows`）＋ `总库/微型库/micro_libraries.json`（卡名）
-- 13 套并集 36 张卡 = 共同骨架 15 张 + 变体卡 21 张；无独占卡（每张卡至少 2 套含）
-- 共同骨架（13 套全含）：`B10 F06 G06 H17 I15 R09 R15 R16 T11 V07 X03 X07 X09 X13 Y18`
-- 变体卡 = 该套卡组 − 共同骨架；V4-4 组 9 张、V6 组 11 张
+- Generated: 2026-12-30 | Generator: `tmp/gen_l5_variant_table.py` (deterministic rerun)
+- Sources: `library/lexicon/merged-70015-L5-20261230/merged-70015-L5-20261230.json` (`recommended.rows`) + `library/micro/micro_libraries.json` (card names)
+- 13-set union: 36 cards = 15 shared skeleton cards + 21 variant cards; no exclusive card (every card appears in at least 2 sets)
+- Shared skeleton (all 13 sets): `B10 F06 G06 H17 I15 R09 R15 R16 T11 V07 X03 X07 X09 X13 Y18`
+- Variant cards = set cards − shared skeleton; V4-4 group has 9, V6 group has 11
 
-## 0 · 读法与硬分界
+## 0 · Reading guide and the hard split
 
-1. **先过 AGENTS.md 闸门第 1 步（定义问题）**，再看下面这张表；匹配键是「任务哪一环最弱」，不是学科归属。
-2. **J01 硬分界**：`J01 标准误与 95% CI` —— V4-4 五套**全不含**，V6 八套**全含**。最弱一环涉及统计口径 / 置信度 / 误差棒 → 走 V6；否则走 V4-4。
-3. **28197 平局说明**：L4 最高分 0.729583 并列 64 套（同 profile），按 i 升序取 rank 1。它是**平局代表**，不是唯一最优；复盘时不当「筛出的最好那套」。
-4. `tb 排名` = L5 平局裁决序（-score, -lib_n, -all5_n, -std_cov_n, i）；`l4 排名` = L4 四判据序（-score, i）。两者不同序。
-5. `标准命中` = 20 个世界标准关键词字典的去重命中数（硬门槛 ≥12），关键词近似、非专家标注。
+1. **Pass the `AGENTS.md` gate step 1 (problem definition) before using this table.** The match key is "which ring of the task is weakest", not academic discipline.
+2. **J01 hard split:** `J01 Standard error & 95% CI` — none of the five V4-4 sets include it; all eight V6 sets include it. If the weakest ring involves statistical definitions / confidence / error bars → choose V6; otherwise → choose V4-4.
+3. **28197 tie note:** the top L4 score 0.729583 is shared by 64 sets (same profile); rank 1 is the lowest `i`. It is a **tie representative**, not a unique best; do not treat it as "the one best set" in a retrospective.
+4. `tb rank` = L5 tie-break order (−score, −lib_n, −all5_n, −std_cov_n, i); `l4 rank` = L4 four-criteria order (−score, i). The two orders differ.
+5. `Standards hit` = distinct hits from a keyword dictionary of 20 world standards (hard threshold ≥12); keyword matching is approximate, not expert labeling.
 
-## 1 · V4-4 组（24 卡，5 套，**无 J01**）
+## 1 · V4-4 group (24 cards, 5 sets, **no J01**)
 
-| 套号 i | tb 排名 | l4 排名 | kind | 卡数 | 含 J01 | 变体卡（带卡名） | 标准命中 | 来源库 | 稀有卡 | 分数 |
+| Set i | tb rank | l4 rank | kind | Cards | J01 | Variant cards (with names) | Standards hit | Source libs | Rare cards | Score |
 |---:|---:|---:|---|---:|---|---|---:|---:|---:|---:|
-| 28197 | 1 | 5 | V4-4 | 24 | 否 | D01 战役法三层次、C19 有损 vs 无损（keep / drop 规则）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、F19 排队论 / Little 定律、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、Z08 过度自信 / 优于平均、G16 心跳与巡检（heartbeat / cron） | 12/20 | 14 | 2 | 0.729583 |
-| 34458 | 5 | 15 | V4-4 | 24 | 否 | D01 战役法三层次、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、V06 逆向 / 反转、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、H12 约束理论瓶颈（TOC）、Z08 过度自信 / 优于平均、C06 口诀 / 首字母缩写（mnemonic acronym） | 12/20 | 14 | 2 | 0.729583 |
-| 24687 | 7 | 2 | V4-4 | 24 | 否 | D01 战役法三层次、C19 有损 vs 无损（keep / drop 规则）、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、F19 排队论 / Little 定律、Z03 损失厌恶、Z12 认知失调、Z08 过度自信 / 优于平均、G16 心跳与巡检（heartbeat / cron） | 12/20 | 13 | 2 | 0.729583 |
-| 24743 | 9 | 4 | V4-4 | 24 | 否 | D01 战役法三层次、C19 有损 vs 无损（keep / drop 规则）、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、H12 约束理论瓶颈（TOC）、Z08 过度自信 / 优于平均、V20 双钻 / 迭代循环（复盘再走） | 12/20 | 13 | 2 | 0.729583 |
-| 46071 | 38 | 30 | V4-4 | 24 | 否 | R17 伦理审查与知情同意、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、V06 逆向 / 反转、F19 排队论 / Little 定律、Z03 损失厌恶、Z12 认知失调、Z08 过度自信 / 优于平均、G16 心跳与巡检（heartbeat / cron） | 12/20 | 12 | 2 | 0.729583 |
+| 28197 | 1 | 5 | V4-4 | 24 | No | D01 Three levels of campaign strategy; C19 Lossy vs. lossless (keep/drop rules); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; F19 Queueing theory / Little's Law; H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; Z08 Overconfidence / better-than-average; G16 Heartbeat & health checks (heartbeat/cron) | 12/20 | 14 | 2 | 0.729583 |
+| 34458 | 5 | 15 | V4-4 | 24 | No | D01 Three levels of campaign strategy; H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; V06 Inversion / reverse thinking; H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; H12 Theory of Constraints bottleneck (TOC); Z08 Overconfidence / better-than-average; C06 Mnemonic acronym | 12/20 | 14 | 2 | 0.729583 |
+| 24687 | 7 | 2 | V4-4 | 24 | No | D01 Three levels of campaign strategy; C19 Lossy vs. lossless (keep/drop rules); G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); F19 Queueing theory / Little's Law; Z03 Loss aversion; Z12 Cognitive dissonance; Z08 Overconfidence / better-than-average; G16 Heartbeat & health checks (heartbeat/cron) | 12/20 | 13 | 2 | 0.729583 |
+| 24743 | 9 | 4 | V4-4 | 24 | No | D01 Three levels of campaign strategy; C19 Lossy vs. lossless (keep/drop rules); G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; H12 Theory of Constraints bottleneck (TOC); Z08 Overconfidence / better-than-average; V20 Double diamond / iterative loop (review and repeat) | 12/20 | 13 | 2 | 0.729583 |
+| 46071 | 38 | 30 | V4-4 | 24 | No | R17 Ethics review & informed consent; H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; V06 Inversion / reverse thinking; F19 Queueing theory / Little's Law; Z03 Loss aversion; Z12 Cognitive dissonance; Z08 Overconfidence / better-than-average; G16 Heartbeat & health checks (heartbeat/cron) | 12/20 | 12 | 2 | 0.729583 |
 
-## 2 · V6 组（26 卡，8 套，**全含 J01**）
+## 2 · V6 group (26 cards, 8 sets, **all include J01**)
 
-| 套号 i | tb 排名 | l4 排名 | kind | 卡数 | 含 J01 | 变体卡（带卡名） | 标准命中 | 来源库 | 稀有卡 | 分数 |
+| Set i | tb rank | l4 rank | kind | Cards | J01 | Variant cards (with names) | Standards hit | Source libs | Rare cards | Score |
 |---:|---:|---:|---|---:|---|---|---:|---:|---:|---:|
-| 7242 | 219 | 219 | V6 | 26 | 是 | R17 伦理审查与知情同意、C19 有损 vs 无损（keep / drop 规则）、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、H12 约束理论瓶颈（TOC）、J01 标准误与 95% CI、Z08 过度自信 / 优于平均、C06 口诀 / 首字母缩写（mnemonic acronym） | 12/20 | 14 | 2 | 0.724615 |
-| 10701 | 232 | 221 | V6 | 26 | 是 | R17 伦理审查与知情同意、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、V06 逆向 / 反转、F19 排队论 / Little 定律、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、J01 标准误与 95% CI、Z08 过度自信 / 优于平均、G16 心跳与巡检（heartbeat / cron） | 12/20 | 13 | 2 | 0.724615 |
-| 16967 | 237 | 232 | V6 | 26 | 是 | X05 决策树 / 期望值、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、V06 逆向 / 反转、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、H12 约束理论瓶颈（TOC）、J01 标准误与 95% CI、Z08 过度自信 / 优于平均、V20 双钻 / 迭代循环（复盘再走） | 12/20 | 13 | 2 | 0.724615 |
-| 5244 | 354 | 359 | V6 | 26 | 是 | D01 战役法三层次、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、V06 逆向 / 反转、F19 排队论 / Little 定律、Z03 损失厌恶、Z12 认知失调、J01 标准误与 95% CI、Z08 过度自信 / 优于平均、C06 口诀 / 首字母缩写（mnemonic acronym） | 12/20 | 15 | 1 | 0.721923 |
-| 7164 | 362 | 365 | V6 | 26 | 是 | R17 伦理审查与知情同意、C19 有损 vs 无损（keep / drop 规则）、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、F19 排队论 / Little 定律、Z03 损失厌恶、Z12 认知失调、J01 标准误与 95% CI、J03 偏差（bias）、G16 心跳与巡检（heartbeat / cron） | 12/20 | 14 | 3 | 0.721923 |
-| 14967 | 377 | 389 | V6 | 26 | 是 | X05 决策树 / 期望值、C19 有损 vs 无损（keep / drop 规则）、G03 三维评分（匹配·权限·维护）、K09 原文层与提炼层分离、V06 逆向 / 反转、F19 排队论 / Little 定律、Z03 损失厌恶、Z12 认知失调、J01 标准误与 95% CI、Z08 过度自信 / 优于平均、G16 心跳与巡检（heartbeat / cron） | 12/20 | 14 | 2 | 0.721923 |
-| 18450 | 383 | 399 | V6 | 26 | 是 | Z04 沉没成本谬误、C19 有损 vs 无损（keep / drop 规则）、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、F19 排队论 / Little 定律、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、J01 标准误与 95% CI、J03 偏差（bias）、G16 心跳与巡检（heartbeat / cron） | 12/20 | 14 | 3 | 0.721923 |
-| 22767 | 396 | 414 | V6 | 26 | 是 | Z04 沉没成本谬误、G03 三维评分（匹配·权限·维护）、H08 FMEA 与事故树（FTA）、K09 原文层与提炼层分离、V06 逆向 / 反转、H07 HAZOP 式风险推演、H11 停机成本 vs 试错成本、H12 约束理论瓶颈（TOC）、J01 标准误与 95% CI、J03 偏差（bias）、C06 口诀 / 首字母缩写（mnemonic acronym） | 12/20 | 14 | 3 | 0.721923 |
+| 7242 | 219 | 219 | V6 | 26 | Yes | R17 Ethics review & informed consent; C19 Lossy vs. lossless (keep/drop rules); G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; H12 Theory of Constraints bottleneck (TOC); J01 Standard error & 95% CI; Z08 Overconfidence / better-than-average; C06 Mnemonic acronym | 12/20 | 14 | 2 | 0.724615 |
+| 10701 | 232 | 221 | V6 | 26 | Yes | R17 Ethics review & informed consent; G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; V06 Inversion / reverse thinking; F19 Queueing theory / Little's Law; H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; J01 Standard error & 95% CI; Z08 Overconfidence / better-than-average; G16 Heartbeat & health checks (heartbeat/cron) | 12/20 | 13 | 2 | 0.724615 |
+| 16967 | 237 | 232 | V6 | 26 | Yes | X05 Decision tree / expected value; G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; V06 Inversion / reverse thinking; H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; H12 Theory of Constraints bottleneck (TOC); J01 Standard error & 95% CI; Z08 Overconfidence / better-than-average; V20 Double diamond / iterative loop (review and repeat) | 12/20 | 13 | 2 | 0.724615 |
+| 5244 | 354 | 359 | V6 | 26 | Yes | D01 Three levels of campaign strategy; G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; V06 Inversion / reverse thinking; F19 Queueing theory / Little's Law; Z03 Loss aversion; Z12 Cognitive dissonance; J01 Standard error & 95% CI; Z08 Overconfidence / better-than-average; C06 Mnemonic acronym | 12/20 | 15 | 1 | 0.721923 |
+| 7164 | 362 | 365 | V6 | 26 | Yes | R17 Ethics review & informed consent; C19 Lossy vs. lossless (keep/drop rules); G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; F19 Queueing theory / Little's Law; Z03 Loss aversion; Z12 Cognitive dissonance; J01 Standard error & 95% CI; J03 Bias; G16 Heartbeat & health checks (heartbeat/cron) | 12/20 | 14 | 3 | 0.721923 |
+| 14967 | 377 | 389 | V6 | 26 | Yes | X05 Decision tree / expected value; C19 Lossy vs. lossless (keep/drop rules); G03 Three-dimensional scoring (fit · permission · maintenance); K09 Separating source layer from distilled layer; V06 Inversion / reverse thinking; F19 Queueing theory / Little's Law; Z03 Loss aversion; Z12 Cognitive dissonance; J01 Standard error & 95% CI; Z08 Overconfidence / better-than-average; G16 Heartbeat & health checks (heartbeat/cron) | 12/20 | 14 | 2 | 0.721923 |
+| 18450 | 383 | 399 | V6 | 26 | Yes | Z04 Sunk cost fallacy; C19 Lossy vs. lossless (keep/drop rules); G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; F19 Queueing theory / Little's Law; H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; J01 Standard error & 95% CI; J03 Bias; G16 Heartbeat & health checks (heartbeat/cron) | 12/20 | 14 | 3 | 0.721923 |
+| 22767 | 396 | 414 | V6 | 26 | Yes | Z04 Sunk cost fallacy; G03 Three-dimensional scoring (fit · permission · maintenance); H08 FMEA & fault tree analysis (FTA); K09 Separating source layer from distilled layer; V06 Inversion / reverse thinking; H07 HAZOP-style risk analysis; H11 Downtime cost vs. trial-and-error cost; H12 Theory of Constraints bottleneck (TOC); J01 Standard error & 95% CI; J03 Bias; C06 Mnemonic acronym | 12/20 | 14 | 3 | 0.721923 |
 
-## 3 · 变体卡反向索引（变体卡 → 含它的套号）
+## 3 · Variant-card reverse index (variant card → sets containing it)
 
-| 卡号 | 卡名 | 套数 | 套号 i |
+| Card | Card name | Sets | Set i |
 |---|---|---:|---|
-| H08 | FMEA 与事故树（FTA） | 12 | 28197、34458、24687、24743、46071、7242、10701、16967、5244、7164、18450、22767 |
-| K09 | 原文层与提炼层分离 | 11 | 28197、34458、46071、7242、10701、16967、5244、7164、14967、18450、22767 |
-| G03 | 三维评分（匹配·权限·维护） | 10 | 24687、24743、7242、10701、16967、5244、7164、14967、18450、22767 |
-| Z08 | 过度自信 / 优于平均 | 10 | 28197、34458、24687、24743、46071、7242、10701、16967、5244、14967 |
-| F19 | 排队论 / Little 定律 | 8 | 28197、24687、46071、10701、5244、7164、14967、18450 |
-| H07 | HAZOP 式风险推演 | 8 | 28197、34458、24743、7242、10701、16967、18450、22767 |
-| H11 | 停机成本 vs 试错成本 | 8 | 28197、34458、24743、7242、10701、16967、18450、22767 |
-| J01 | 标准误与 95% CI | 8 | 7242、10701、16967、5244、7164、14967、18450、22767 |
-| C19 | 有损 vs 无损（keep / drop 规则） | 7 | 28197、24687、24743、7242、7164、14967、18450 |
-| G16 | 心跳与巡检（heartbeat / cron） | 7 | 28197、24687、46071、10701、7164、14967、18450 |
-| V06 | 逆向 / 反转 | 7 | 34458、46071、10701、16967、5244、14967、22767 |
-| D01 | 战役法三层次 | 5 | 28197、34458、24687、24743、5244 |
-| H12 | 约束理论瓶颈（TOC） | 5 | 34458、24743、7242、16967、22767 |
-| Z03 | 损失厌恶 | 5 | 24687、46071、5244、7164、14967 |
-| Z12 | 认知失调 | 5 | 24687、46071、5244、7164、14967 |
-| C06 | 口诀 / 首字母缩写（mnemonic acronym） | 4 | 34458、7242、5244、22767 |
-| R17 | 伦理审查与知情同意 | 4 | 46071、7242、10701、7164 |
-| J03 | 偏差（bias） | 3 | 7164、18450、22767 |
-| V20 | 双钻 / 迭代循环（复盘再走） | 2 | 24743、16967 |
-| X05 | 决策树 / 期望值 | 2 | 16967、14967 |
-| Z04 | 沉没成本谬误 | 2 | 18450、22767 |
+| H08 | FMEA & fault tree analysis (FTA) | 12 | 28197, 34458, 24687, 24743, 46071, 7242, 10701, 16967, 5244, 7164, 18450, 22767 |
+| K09 | Separating source layer from distilled layer | 11 | 28197, 34458, 46071, 7242, 10701, 16967, 5244, 7164, 14967, 18450, 22767 |
+| G03 | Three-dimensional scoring (fit · permission · maintenance) | 10 | 24687, 24743, 7242, 10701, 16967, 5244, 7164, 14967, 18450, 22767 |
+| Z08 | Overconfidence / better-than-average | 10 | 28197, 34458, 24687, 24743, 46071, 7242, 10701, 16967, 5244, 14967 |
+| F19 | Queueing theory / Little's Law | 8 | 28197, 24687, 46071, 10701, 5244, 7164, 14967, 18450 |
+| H07 | HAZOP-style risk analysis | 8 | 28197, 34458, 24743, 7242, 10701, 16967, 18450, 22767 |
+| H11 | Downtime cost vs. trial-and-error cost | 8 | 28197, 34458, 24743, 7242, 10701, 16967, 18450, 22767 |
+| J01 | Standard error & 95% CI | 8 | 7242, 10701, 16967, 5244, 7164, 14967, 18450, 22767 |
+| C19 | Lossy vs. lossless (keep/drop rules) | 7 | 28197, 24687, 24743, 7242, 7164, 14967, 18450 |
+| G16 | Heartbeat & health checks (heartbeat/cron) | 7 | 28197, 24687, 46071, 10701, 7164, 14967, 18450 |
+| V06 | Inversion / reverse thinking | 7 | 34458, 46071, 10701, 16967, 5244, 14967, 22767 |
+| D01 | Three levels of campaign strategy | 5 | 28197, 34458, 24687, 24743, 5244 |
+| H12 | Theory of Constraints bottleneck (TOC) | 5 | 34458, 24743, 7242, 16967, 22767 |
+| Z03 | Loss aversion | 5 | 24687, 46071, 5244, 7164, 14967 |
+| Z12 | Cognitive dissonance | 5 | 24687, 46071, 5244, 7164, 14967 |
+| C06 | Mnemonic acronym | 4 | 34458, 7242, 5244, 22767 |
+| R17 | Ethics review & informed consent | 4 | 46071, 7242, 10701, 7164 |
+| J03 | Bias | 3 | 7164, 18450, 22767 |
+| V20 | Double diamond / iterative loop (review and repeat) | 2 | 24743, 16967 |
+| X05 | Decision tree / expected value | 2 | 16967, 14967 |
+| Z04 | Sunk cost fallacy | 2 | 18450, 22767 |
 
-## 4 · 选用三步
+## 4 · Three-step selection
 
-1. 过闸门：拆问题 → 定问题定义 + 验收指标（AGENTS.md「工作/流程方法论（交付前置）」第 1–3 条）。
-2. 定最弱环：六环（Trigger→Gather→Process→Verify→Deliver→Record）里哪一环最薄。
-3. 查表选套：先看 J01 硬分界定组，再在本组变体卡里挑与最弱环匹配的那套；跑完按 Record 环复盘，再决定保留 / 换一套 / 收窄候选池。
+1. Pass the gate: split the problem → fix the problem definition + acceptance metric (`AGENTS.md` "Work / process methodology (delivery gate)" items 1–3).
+2. Find the weakest ring: which of the six rings (Trigger → Gather → Process → Verify → Deliver → Record) is thinnest.
+3. Pick a set: first use the J01 hard split to choose the group, then pick the set whose variant cards match the weakest ring; after the run, review with the Record loop and decide: keep / switch / narrow the candidate pool.
 
-## 5 · 限制
+## 5 · Limitations
 
-- 变体卡是**差异**，不是场景标签；「按场景匹配」仍要靠闸门第 1 步的问题定义来定，表只把候选缩小到 5 / 8 套。
-- 13 套来自硬门槛 159 套 → tie-break → Jaccard≥0.8 NMS；Jaccard 阈值改 0.75/0.85/0.9 会得 6/23/41 套，本表只覆盖 0.8 这一档。
-- 本表为只读派生件，不改 L5 json/md/csv、不改 70015 主库，也不进 打包70015.py 的 zip 清单。
+- Variant cards are **differences**, not scenario labels; "match by scenario" still depends on the gate's step-1 problem definition. This table only narrows the pool to 5 / 8 sets.
+- The 13 sets come from hard-gate 159 sets → tie-break → Jaccard ≥ 0.8 sequential NMS; changing the Jaccard threshold to 0.75/0.85/0.9 gives 6/23/41 sets. This table covers the 0.8 tier only.
+- This table is a read-only derived artifact: it does not change L5 json/md/csv, the 70015 main library, or the zip manifest of `build-70015.py`.

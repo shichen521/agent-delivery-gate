@@ -1,78 +1,126 @@
-# 交付前置闸门 · Delivery Gate
+# Delivery Gate
 
-> 先过闸门再动手：把「拆问题 → 映射到行业 → 对标标准/头部/论文 → 套收益曲线与组合架构 → grill → 动手 → Record 环」固化为跨平台 agent 默认规则。
->
-> **English:** A practical, cross-agent "delivery gate" workflow: define deliverables and acceptance criteria, grill the plan before acting, then execute and run a Record loop (record outputs, review deviations, upgrade criteria, stop at the plateau). This repository packages an experiment from 2026-12-30. Feedback welcome via Issues.
+**Make AI agents earn the right to act.**
 
-## 这是什么
+A lightweight, cross-agent workflow that turns "go build this" into frozen deliverables, testable acceptance criteria and evidence-backed execution — then closes with a short retrospective loop.
 
-- **闸门不是交付物**：它产出的是「动手资格」——方案与验收标尺冻结后，才允许动手。
-- **默认规则**：适用于所有 agent 工作（简单问答/单步读取不强行拆车道，但闸门与 Record 环仍默认执行）。
-- **Agent 联合工作**：非平凡任务默认「先落闸门 → 并行车道 ≤3 → 各车道只写约定输出 → lead 合并、交叉质询 → 到平台期即停 → 交付报告并推送」。
-- **Record 环**：记录产出 → 复盘偏差 → 升级判据 → 平台期判定 → 继续/降级/停。
+> Practical docs, not a framework. Copy two templates, paste one rule set into your agent platform, and try it on your next non-trivial task.
 
-## 限制与局限（请先读）
+## The problem
 
-1. **单日单例的实践打包，不是对照实验**：本仓库来自 2026-12-30 一次工作流实践，不是同行评审论文、也不是随机对照试验；结论是经验总结，效果需外部复现与验证。
-2. **自评偏差**：Record 中的验收打分、复盘与「平台期」判断由参与执行的同一 agent 完成，没有独立评审；分数是过程记录，不应当作效果证据。
-3. **规则未经长期、多任务验证**：闸门是否稳定提高质量、是否拖慢任务，目前没有对照数据。简单问答/单步读取虽不强行拆车道，但仍默认走闸门与 Record，可能带来额外开销。
-4. **平台覆盖不全**：仅 5 个平台做了 headless 单次加载实测；Zed 无 headless 入口仅文件证据；Gemini CLI 已写规则但未配置认证、未实测；未覆盖 IDE 插件、桌面端、子代理、远程会话等全部 surface。平台更新、路径或优先级变化都可能改变行为。
-5. **模型与语言范围有限**：加载测试的提示均为中文，模型/provider 固定为 deepseek-flash 一类路由；其他模型、语言、超长上下文未验证。
-6. **规则优先级与冲突未穷尽**：全局规则与项目内 AGENTS/CLAUDE/GEMINI、平台自带系统指令、多个全局文件之间的冲突裁决尚未定义；DSH 的 AGENTS 链有 65,536 字节上限，其他平台是否有类似上限未系统核查。
-7. **主观判据**：「意思对了」5 条判据与收益曲线的平台期阈值（ε、patience）依赖任务，尚无自动判定；在实际高压任务中可能退化为形式化文档。
-8. **案例数据依赖**：13 套候选骨架来自特定 70015 词库与 L4/L5 打分口径，字段与卡号不可直接外推到其他领域；原工作区数据未公开。
-9. **平台规则文件可能含本机路径假设**：文档用 `~` / `%APPDATA%` / `%LOCALAPPDATA%` 给出典型位置，但各平台版本、安装方式（portable、容器、远程）可能不同，落地前应以官方文档和实测为准。
-10. **脱敏可能不彻底**：发布前已移除设备地址、adb 序列号、内部存储路径与记忆库路径；案例中的相对路径/数字仍保留，如发现遗漏欢迎通过 Issue 指出。
-11. **无正式开源许可证**：本仓库目前未附 License，复用/分发前请自行确认授权；如需明确许可，可在 Issue 中提出。
-12. **维护状态**：这是方法论文档包与一次实践的记录，不是生产级工具或保证长期维护的产品。
+Agents are fast at producing and slow at asking the right questions first. A vague request turns into a confident deliverable that misses the point, and the review conversation becomes a second project.
 
-## 仓库里有什么
+Delivery Gate treats **planning clarity as a prerequisite for execution**, not a separate document nobody reads:
 
-| 文件 | 内容 |
+- **Freeze the problem before acting.** Name the boundary, the acceptance ruler and the point where the work should stop improving.
+- **Grill the plan once.** Check five "are we aligned?" criteria before the first edit, command or commit.
+- **Close the loop.** Record what was produced, where the plan drifted, and which criteria should change next time.
+
+## How it works
+
+**Main chain**
+
+```text
+Split the problem
+  → map it to an industry/domain
+  → benchmark standards / leaders / papers
+  → apply an effort–return curve and a modular architecture
+  → grill the plan (are we aligned?)
+  → act
+  → Record loop: outputs → deviations → upgraded criteria
+```
+
+**Six deliverables every gate must produce**
+
+1. Problem statement + boundaries + return metric
+2. Paradigm and vocabulary (the industry map)
+3. Acceptance ruler + gap list
+4. Effort–effective-return curve + plateau stop point
+5. Module · stage · role · trigger · tool combination
+6. Open questions + closure decisions
+
+**Five "are we aligned?" checks**
+
+- [ ] The problem definition is agreed
+- [ ] The benchmark can serve as an acceptance ruler
+- [ ] The return curve and modular architecture can be drawn
+- [ ] Key open questions are closed or logged as risks
+- [ ] Acceptance criteria and stop conditions are fixed
+
+**Record loop**
+
+Capture the real outputs with evidence → review deviations (missed criteria, moving definitions, wrong assumptions) → upgrade criteria for the next round → stop at the plateau → decide: continue / downgrade / stop.
+
+**Agent joint work (default)**
+
+For non-trivial work (multi-step, cross-file, needs parallel audit or review): freeze the gate first → run at most **3 parallel lanes**, each writing only its agreed output paths → the lead merges and cross-questions → stop when the plateau is reached → deliver and publish.
+
+Simple Q&A, single reads and small chat do not need parallel lanes; the gate and Record loop still apply by default.
+
+## What's in the box
+
+| File | What it gives you |
 |---|---|
-| [`docs/delivery-gate.md`](docs/delivery-gate.md) | 交付前置闸门的完整规则、逐项交付清单、「意思对了」5 条判据、Agent 联合工作与 Record 环定义 |
-| [`docs/platform-rules.md`](docs/platform-rules.md) | 跨平台全局规则落点（DSH / Claude Code / Codex / OpenCode / Hermes / Zed / Gemini CLI）、合并注意事项与加载实测状态 |
-| [`docs/record-20261230.md`](docs/record-20261230.md) | 一次完整 Record 环实例（脱敏）：验收打勾、产出清单、偏差与升级、平台期判定 |
-| [`docs/13-sets-variant-table.md`](docs/13-sets-variant-table.md) | L5 候选池 13 套骨架 × 变体卡对照表（J01 硬分界、28197 平局说明） |
-| [`docs/13-sets-detail.md`](docs/13-sets-detail.md) | 上述 13 套的详细介绍（结构、标准、变体、用法） |
-| [`docs/pending-card-draft.md`](docs/pending-card-draft.md) | 五段式蒸馏草稿（原工作区状态：pending，待审批；未代审） |
-| [`templates/global-rules-template.md`](templates/global-rules-template.md) | 可直接复制的全局规则模板 |
-| [`templates/gate-template.md`](templates/gate-template.md) | 可直接复制的闸门填写模板 |
-| [`evidence/rule-load-test-20261230.md`](evidence/rule-load-test-20261230.md) | 2026-12-30 跨平台规则加载实测矩阵与限制 |
+| [`docs/delivery-gate.md`](docs/delivery-gate.md) | The full workflow: chain, six deliverables, evidence rule, five checks, joint-work defaults, Record loop |
+| [`docs/platform-rules.md`](docs/platform-rules.md) | Where to put the global rule on each agent platform (DSH, Claude Code, Codex, OpenCode, Hermes Agent, Zed, Gemini CLI) |
+| [`templates/gate-template.md`](templates/gate-template.md) | A copy-paste gate to fill before acting |
+| [`templates/global-rules-template.md`](templates/global-rules-template.md) | A copy-paste global rule set for your platform |
+| [`docs/record-20261230.md`](docs/record-20261230.md) | One complete, redacted Record-loop example with numbers and evidence |
+| [`docs/13-sets-detail.md`](docs/13-sets-detail.md) | Case study: 13 candidate "skeleton" configurations across six workflow rings |
+| [`docs/13-sets-variant-table.md`](docs/13-sets-variant-table.md) | The 13-set comparison table with the J01 hard split and tie-break note |
+| [`docs/pending-card-draft.md`](docs/pending-card-draft.md) | A five-part distilled lesson card (draft; approval left to the human) |
+| [`evidence/rule-load-test-20261230.md`](evidence/rule-load-test-20261230.md) | Cross-platform rule-loading test matrix, commands, exit codes and limits |
 
-## 快速开始
+## Use it in 60 seconds
 
-1. 动手前复制 [`templates/gate-template.md`](templates/gate-template.md)，填清问题定义/边界、验收标尺、收益曲线与停点、组合架构、未决问题，并对方案做一轮 grill。
-2. 把 [`templates/global-rules-template.md`](templates/global-rules-template.md) 的内容写入各平台全局指令文件；各平台路径见 [`docs/platform-rules.md`](docs/platform-rules.md)。项目内 AGENTS.md 可更具体，但不应削弱闸门要求。
-3. 按闸门执行；结束后按 [`docs/record-20261230.md`](docs/record-20261230.md) 的格式写 Record：验收打勾、产出、偏差、判据升级、平台期判定、继续/降级/停。
-4. 非平凡任务使用 agent 联合工作：≤3 条并行车道，只写约定输出路径，lead 合并并交叉质询，到平台期即停。
+1. **Copy the gate.** Open [`templates/gate-template.md`](templates/gate-template.md) and fill problem, boundary, acceptance ruler, return curve + stop point, architecture and open questions. Then do one grill pass.
+2. **Install the rule globally.** Paste [`templates/global-rules-template.md`](templates/global-rules-template.md) into your platform's global instruction file. Paths are listed in [`docs/platform-rules.md`](docs/platform-rules.md). A project's own `AGENTS.md` may be more specific but should not weaken the gate.
+3. **Act in bounded lanes.** Non-trivial tasks: at most 3 parallel lanes, each owning explicit output paths; the lead integrates and cross-checks.
+4. **Close with a Record.** Use the format in [`docs/record-20261230.md`](docs/record-20261230.md): acceptance ticks, outputs, deviations, upgraded criteria, plateau call, continue/downgrade/stop.
 
-## 2026-12-30 实测状态（快照）
+## Field test snapshot (2026-12-30)
 
-| 平台 | 全局规则文件 | 状态 |
+| Platform | Global rule file | Load status |
 |---|---|---|
-| DSH | `~/.dsh/AGENTS.md` | 系统注入确认（Additional instructions from: ~/.dsh/AGENTS.md） |
-| Claude Code | `~/.claude/CLAUDE.md` | headless 内容加载 ✅ |
-| Codex | `~/.codex/AGENTS.md` | headless 内容加载 ✅（进程环境需提供 provider API key） |
-| OpenCode | `~/.config/opencode/AGENTS.md` | headless 内容加载 ✅ |
-| Hermes Agent | `%LOCALAPPDATA%/hermes/SOUL.md` | headless 内容加载 ✅（`--oneshot`） |
-| Zed | `%APPDATA%/Zed/AGENTS.md` | 已写入；仅文件证据，无 headless 入口 |
-| Gemini CLI | `~/.gemini/GEMINI.md` | 已写入；认证未配置，未做加载实测 |
+| DSH | `~/.dsh/AGENTS.md` | Confirmed injected (`Additional instructions from: ~/.dsh/AGENTS.md`) |
+| Claude Code | `~/.claude/CLAUDE.md` | Headless content load passed |
+| Codex | `~/.codex/AGENTS.md` | Headless content load passed (provider API key required in process env) |
+| OpenCode | `~/.config/opencode/AGENTS.md` | Headless content load passed |
+| Hermes Agent | `%LOCALAPPDATA%/hermes/SOUL.md` | Headless content load passed (`--oneshot`) |
+| Zed | `%APPDATA%/Zed/AGENTS.md` | File written; file-only evidence, no headless entry point |
+| Gemini CLI | `~/.gemini/GEMINI.md` | File written; auth not configured, load not tested |
 
-细节、命令形态、退出码与原始返回见 [`evidence/rule-load-test-20261230.md`](evidence/rule-load-test-20261230.md) 与 [`docs/platform-rules.md`](docs/platform-rules.md)。
+Commands, exit codes and raw observations are in [`evidence/rule-load-test-20261230.md`](evidence/rule-load-test-20261230.md) and [`docs/platform-rules.md`](docs/platform-rules.md).
 
-## 已知不足 / 希望听到的反馈
+## Honest limitations (read first)
 
-- **规则是不是太长/太重？** 如何在不损失判据的前提下，让简单任务不被拖慢。
-- **「意思对了」5 条判据**如何变成更客观、可打分的验收尺？
-- **平台差异**：各平台全局规则优先级、字符上限、追加 vs 新文件策略，是否还有未覆盖的入口。
-- **模板可操作性**：`gate-template.md` 能否直接用于不同任务（研究、写代码、数据治理、运营）。
-- **平台期判定**：不同任务的 ε/patience 阈值该如何选择，避免过早停或无效重复。
-- **Record 环**：如何让复盘偏差真正触发「升级判据」，而不是变成形式化文档。
+1. **One day, one case — not a controlled experiment.** This repo is a workflow practice from 2026-12-30, not a peer-reviewed study or RCT. Treat the conclusions as experience notes that need external replication.
+2. **Self-assessment bias.** Acceptance scores, the retrospective and the "plateau" call were done by the same agent that executed the work. Keep them as process records, not effect evidence.
+3. **No long-running, multi-task validation.** There is no controlled data yet on whether the gate reliably improves quality or slows tasks down. Simple Q&A is not forced into parallel lanes, but the gate and Record still apply and may add overhead.
+4. **Incomplete platform coverage.** Headless single-request loading was tested on 5 platforms; Zed has no headless entry point (file evidence only); Gemini CLI has the file but no configured auth and no load test. IDE plugins, desktop apps, subagents and remote sessions were not tested. Platform updates or path/precedence changes can change behavior.
+5. **Small model/language scope.** Load-test prompts were in Chinese and used a deepseek-flash-class route. Other models, languages and very long contexts were not tested.
+6. **Precedence and conflict rules are not exhaustive.** Conflicts between global rules and project `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`, platform system prompts and multiple global files are not fully specified. DSH's AGENTS chain has a 65,536-byte limit; other platforms' limits were not systematically checked.
+7. **Subjective criteria.** The five "aligned" checks and the plateau thresholds (ε, patience) depend on the task and are not automatically judged. Under real pressure they can degrade into paperwork.
+8. **Case-data dependency.** The 13 candidate skeletons come from a specific 70015-card lexicon and an L4/L5 scoring rubric; fields and card IDs do not transfer directly to other domains. The original workspace data is not public.
+9. **Local path assumptions.** Docs use `~` / `%APPDATA%` / `%LOCALAPPDATA%` for typical locations, but platform versions, install styles (portable, container, remote) differ; verify against official docs and your own test before rollout.
+10. **Redaction may be imperfect.** Device addresses, adb serials, internal storage paths and memory-vault paths were removed before publishing; relative paths and case numbers remain. Report any leak via an Issue.
+11. **No formal open-source license.** No license is attached yet; check reuse/distribution rights before copying. If you need a clear license, open an Issue.
+12. **Maintenance status.** This is a methodology package and a one-run record, not a production tool or a long-term maintained product.
 
-欢迎通过 Issues 提交反馈、反例、改进模板或其它平台的适配。
+## Feedback wanted
 
-## 说明
+The most useful feedback is a concrete failure or improvement, not "looks good":
 
-- 本仓库是流程实践与方法论文档包，不包含 70015 词库原始数据、设备信息、内部路径或凭据。
-- 案例中的数字与结论保留自原工作区；相关路径仅作为上下文描述。
+- Is the rule set **too long or too heavy** for everyday tasks? How can simple tasks avoid the overhead without losing the checks?
+- How would you turn the five "aligned" checks into a **more objective, scorable acceptance rubric**?
+- **Platform gaps:** precedence, length limits, append-vs-new-file behavior, surfaces we missed.
+- **Template usability:** does `gate-template.md` work for research, coding, data governance, operations?
+- **Plateau detection:** how should ε/patience be chosen for different tasks to avoid stopping too early or looping without value?
+- **Record loop:** what makes deviation review actually change criteria instead of becoming paperwork?
+
+Open an Issue with a counterexample, a failed run, an adapted template or a platform note.
+
+## Notes
+
+- This repo is a process package and methodology note. It contains no 70015 lexicon data, device details, internal paths or credentials.
+- Case numbers and conclusions are kept from the original workspace; paths are context only.

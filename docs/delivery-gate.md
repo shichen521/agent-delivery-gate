@@ -1,60 +1,60 @@
-# 交付前置闸门（Delivery Gate）
+# Delivery Gate
 
-> 所有 agent 对话与工作默认走这一流程：先过这道闸门再动手；它产出的是**动手资格**，不是交付件本身。
+> Every agent conversation and work item runs this flow by default: pass the gate before acting. The gate produces **permission to act**, not the deliverable itself.
 
-## 主链
+## Main chain
 
-拆问题 → 映射到行业 → 对标行业标准 / 头部 / 论文 → 套收益曲线、组合架构 → **方案成型后、动手前做一轮 grill**（意思对了再动手）→ 动手 → **Record 环**（记录产出 → 复盘偏差 → 升级判据）。
+Split the problem → map it to an industry → benchmark industry standards / leaders / papers → apply an effort-return curve and a modular architecture → **grill the plan once it takes shape, before acting** (act only after "are we aligned?") → act → **Record loop** (record outputs → review deviations → upgrade criteria).
 
-## 贯穿原则
+## Principle running through the whole chain
 
-效率、实用优先（贯穿全链，不是链末一步）。
+Efficiency and practicality come first — through every step, not as a final step.
 
-## 每步必须有交付物
+## Every step must produce a deliverable
 
-> 早期文档称为「五件交付物」，实际清单列出六项；保留原名以便对照。
+> Early notes called these "five deliverables"; the actual checklist has six items. The old name is kept for cross-reference.
 
-1. 问题定义 + 边界 + 收益指标
-2. 所属范式与术语（映射到行业）
-3. 可用的验收标尺 + 差距清单
-4. 投入–有效收益曲线 + 平台期停点
-5. 模块-阶段-角色-触发条件-工具组合
-6. 未决问题清单 + 关闭结论
+1. Problem statement + boundaries + return metric
+2. Paradigm and vocabulary (mapped to an industry)
+3. Usable acceptance ruler + gap list
+4. Effort–effective-return curve + plateau stop point
+5. Module · stage · role · trigger · tool combination
+6. Open-questions list + closure decisions
 
-## 证据要求
+## Evidence requirement
 
-每条对标须落到可引用来源 + 差距数字；写「对标了行业标准、头部与论文」不算交付。
+Every benchmark must land on a citable source + a gap number. "We benchmarked industry standards, leaders and papers" is not a deliverable.
 
-## 「意思对了」5 条判据
+## The five "are we aligned?" checks
 
-1. 问题定义一致；
-2. 对标依据可当验收尺；
-3. 收益曲线与组合架构可画；
-4. 关键未决问题已关闭或列为风险；
-5. 验收判据与停止条件已定。
+1. The problem definition is agreed.
+2. The benchmark basis can serve as an acceptance ruler.
+3. The return curve and modular architecture can be drawn.
+4. Key open questions are closed or logged as risks.
+5. Acceptance criteria and stop conditions are fixed.
 
-## 交付前置 = 预检 / 闸门
+## Delivery gate = pre-check / gate
 
-本身不是交付物，产出的是动手资格。
+It is not a deliverable itself; it outputs permission to act.
 
-## Agent 联合工作（默认）
+## Agent joint work (default)
 
-- 非平凡任务（多步、跨文件/跨目录、需要并行盘点或复核）默认采用 agent 联合工作：
-  - 先落闸门（冻结问题、范围、验收判据、收益停点）；
-  - 并行车道不超过 3 条，各车道独立分工、只写约定的输出路径；
-  - lead 合并、交叉质询、达到平台期即停；
-  - 交付报告并按用户规则推送。
-- 简单问答、单步读取或纯闲聊不强行拆车道；但交付前置与 Record 环仍照默认流程执行。
+- Non-trivial tasks (multi-step, cross-file/cross-directory, parallel audit or review) use agent joint work by default:
+  - Freeze the gate first (problem, scope, acceptance criteria, return stop point).
+  - At most 3 parallel lanes; each lane has its own slice and writes only its agreed output paths.
+  - The lead merges, cross-questions and stops when the plateau is reached.
+  - Deliver the report and publish it according to the user's rules.
+- Simple Q&A, single reads and pure chat are not forced into parallel lanes; the delivery gate and Record loop still apply by default.
 
-## Record 环
+## Record loop
 
-- 记录产出：本轮实际产物、路径/规模/校验或可引用证据。
-- 复盘偏差：哪些判据未达、口径是否中途变更、哪些需要修正。
-- 升级判据：把本轮教训写成下一轮可用的判据（必要时补入全局规则/模板）。
-- 平台期判定：按任务的投入–有效收益曲线，判断是否「边际收益不再上升」；到平台期即停。
-- 三选一：继续 / 降级 / 停。
+- **Record outputs:** actual products of this round, with path, size, checksum or citable evidence.
+- **Review deviations:** which criteria were missed, whether definitions moved mid-flight, what needs correction.
+- **Upgrade criteria:** turn this round's lessons into criteria usable next round (add to global rules/templates when needed).
+- **Plateau call:** use the task's effort–effective-return curve to judge whether marginal return has stopped rising; stop at the plateau.
+- **Three-way decision:** continue / downgrade / stop.
 
-## 模板
+## Templates
 
-- 动手前填写：[`templates/gate-template.md`](../templates/gate-template.md)
-- 跨平台全局规则：[`templates/global-rules-template.md`](../templates/global-rules-template.md)
+- Fill before acting: [`templates/gate-template.md`](../templates/gate-template.md)
+- Cross-platform global rule: [`templates/global-rules-template.md`](../templates/global-rules-template.md)

@@ -1,294 +1,281 @@
-# 推荐池 13 套 · 详细拆解（2026-12-30）
+# 13 sets from the recommendation pool · detailed breakdown (2026-12-30)
 
-> 来源：`合并-70015-L5-20261230.json` 的 recommended（硬门槛 159 套 → tie-break 排序 → Jaccard≥0.8 顺序 NMS）。只读派生，不改 70015/L4/L5。
+> Source: `recommended` in `merged-70015-L5-20261230.json` (hard gate 159 sets → tie-break order → sequential NMS with Jaccard ≥ 0.8). Read-only derived artifact; does not change 70015/L4/L5.
 
-## 1 · 总览
+## 1 · Overview
 
-| 推荐序 | i | 架构 | 卡数 | L4 rank | tb rank | score | complete | all5 | std_cov_n | lib_n | rare_n | 集群(代表+淘汰) | 13套内最相近 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 28197 | V4-4 | 24 | 5 | 1 | 0.729583 | 0.9417 | 17 | 12 | 14 | 2 | 24 | i=10701(0.786) |
-| 2 | 34458 | V4-4 | 24 | 15 | 5 | 0.729583 | 0.9417 | 17 | 12 | 14 | 2 | 27 | i=7242(0.786) |
-| 3 | 24687 | V4-4 | 24 | 2 | 7 | 0.729583 | 0.9417 | 17 | 12 | 13 | 2 | 17 | i=5244(0.786) |
-| 4 | 24743 | V4-4 | 24 | 4 | 9 | 0.729583 | 0.9417 | 17 | 12 | 13 | 2 | 17 | i=7242(0.786) |
-| 5 | 46071 | V4-4 | 24 | 30 | 38 | 0.729583 | 0.9417 | 17 | 12 | 12 | 2 | 9 | i=10701(0.786) |
-| 6 | 7242 | V6 | 26 | 219 | 219 | 0.724615 | 0.9385 | 18 | 12 | 14 | 2 | 22 | i=10701(0.793) |
-| 7 | 10701 | V6 | 26 | 221 | 232 | 0.724615 | 0.9385 | 18 | 12 | 13 | 2 | 13 | i=7242(0.793) |
-| 8 | 16967 | V6 | 26 | 232 | 237 | 0.724615 | 0.9385 | 18 | 12 | 13 | 2 | 12 | i=7242(0.793) |
-| 9 | 5244 | V6 | 26 | 359 | 354 | 0.721923 | 0.9308 | 17 | 12 | 15 | 1 | 7 | i=14967(0.793) |
-| 10 | 7164 | V6 | 26 | 365 | 362 | 0.721923 | 0.9308 | 17 | 12 | 14 | 3 | 5 | i=14967(0.793) |
-| 11 | 14967 | V6 | 26 | 389 | 377 | 0.721923 | 0.9308 | 17 | 12 | 14 | 2 | 2 | i=5244(0.793) |
-| 12 | 18450 | V6 | 26 | 399 | 383 | 0.721923 | 0.9308 | 17 | 12 | 14 | 3 | 3 | i=10701(0.793) |
-| 13 | 22767 | V6 | 26 | 414 | 396 | 0.721923 | 0.9308 | 17 | 12 | 14 | 3 | 1 | i=7242(0.793) |
+| Rec. rank | i | Arch | Cards | L4 rank | tb rank | Score | Complete | all5 | std_cov_n | lib_n | rare_n | Cluster (rep + eliminated) | Nearest in 13 |
+|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | 28197 | V4-4 | 24 | 5 | 1 | 0.729583 | 0.9417 | 17 | 12 | 14 | 2 | 24 | i=10701 (0.786) |
+| 2 | 34458 | V4-4 | 24 | 15 | 5 | 0.729583 | 0.9417 | 17 | 12 | 14 | 2 | 27 | i=7242 (0.786) |
+| 3 | 24687 | V4-4 | 24 | 2 | 7 | 0.729583 | 0.9417 | 17 | 12 | 13 | 2 | 17 | i=5244 (0.786) |
+| 4 | 24743 | V4-4 | 24 | 4 | 9 | 0.729583 | 0.9417 | 17 | 12 | 13 | 2 | 17 | i=7242 (0.786) |
+| 5 | 46071 | V4-4 | 24 | 30 | 38 | 0.729583 | 0.9417 | 17 | 12 | 12 | 2 | 9 | i=10701 (0.786) |
+| 6 | 7242 | V6 | 26 | 219 | 219 | 0.724615 | 0.9385 | 18 | 12 | 14 | 2 | 22 | i=10701 (0.793) |
+| 7 | 10701 | V6 | 26 | 221 | 232 | 0.724615 | 0.9385 | 18 | 12 | 13 | 2 | 13 | i=7242 (0.793) |
+| 8 | 16967 | V6 | 26 | 232 | 237 | 0.724615 | 0.9385 | 18 | 12 | 13 | 2 | 12 | i=7242 (0.793) |
+| 9 | 5244 | V6 | 26 | 359 | 354 | 0.721923 | 0.9308 | 17 | 12 | 15 | 1 | 7 | i=14967 (0.793) |
+| 10 | 7164 | V6 | 26 | 365 | 362 | 0.721923 | 0.9308 | 17 | 12 | 14 | 3 | 5 | i=14967 (0.793) |
+| 11 | 14967 | V6 | 26 | 389 | 377 | 0.721923 | 0.9308 | 17 | 12 | 14 | 2 | 2 | i=5244 (0.793) |
+| 12 | 18450 | V6 | 26 | 399 | 383 | 0.721923 | 0.9308 | 17 | 12 | 14 | 3 | 3 | i=10701 (0.793) |
+| 13 | 22767 | V6 | 26 | 414 | 396 | 0.721923 | 0.9308 | 17 | 12 | 14 | 3 | 1 | i=7242 (0.793) |
 
-- 13 套共覆盖 **36** 张卡（全 eligible 覆盖 45 张）；13 套的卡组两两 Jaccard 均 < 0.8（NMS 约束成立）。
-- rare 卡（freq≤11664，共 8 张）：B19、C07、G16、H11、H12、H19、J03、Z12。
+- The 13 sets cover **36** cards (the full eligible pool covers 45). Pairwise Jaccard among the 13 sets is always < 0.8 (NMS constraint holds).
+- Rare cards (freq ≤ 11664, 8 cards): B19, C07, G16, H11, H12, H19, J03, Z12.
 
-## 2 · 逐套详情
+## 2 · Card legend
 
-### 1. i=28197（V4-4 · L4 rank 5 · tb rank 1 · 推荐序 1）
+**Shared skeleton**
 
-- **评分**：score=0.729583；complete=0.9417；all5_n=17/24；std_cov_n=12/20（std_cov=0.60）；eff=0.25；diversity=1.00（14 个原始库）；pred_sum=7.642564；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 23 套；13 套内最相近 i=10701（Jaccard 0.786）。
-- **稀有/独特**：rare_n=2（H11、G16）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）。
-- **六环卡组**：
+`B10` Meeting & reporting system · `F06` Pareto frontier (multi-objective) · `G06` Feature-flag rollout & small-batch canary · `H17` Spare parts & maintenance windows (RCM) · `I15` Snapshot / rollback · `R09` Reporting standards (IMRaD / CONSORT / STROBE / PRISMA) · `R15` Grant proposal (Aims / logic model) · `R16` Milestones & risk register · `T11` Pareto frontier (budget–return) · `V07` Constraint-driven innovation · `X03` Bayesian thinking · `X07` 5 Whys / root-cause analysis · `X09` Backward planning (milestones) · `X13` Pre-mortem · `Y18` Piecewise mapping / piecewise function
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | D01·战役法三层次；F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 4 | 1.268137 | 3 | 3 | C19·有损 vs 无损（keep / drop 规则）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；V07·约束驱动创新 |
-| Verify 验证 | 4 | 1.268137 | 3 | 3 | X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；G16·心跳与巡检（heartbeat / cron）；Y18·分段映射 / 分段函数 |
+**Variant cards**
 
-### 2. i=34458（V4-4 · L4 rank 15 · tb rank 5 · 推荐序 2）
+`D01` Three levels of campaign strategy · `C19` Lossy vs. lossless (keep/drop rules) · `H08` FMEA & fault tree analysis (FTA) · `K09` Separating source layer from distilled layer · `F19` Queueing theory / Little's Law · `H07` HAZOP-style risk analysis · `H11` Downtime cost vs. trial-and-error cost · `Z08` Overconfidence / better-than-average · `G16` Heartbeat & health checks (heartbeat/cron) · `V06` Inversion / reverse thinking · `H12` Theory of Constraints bottleneck (TOC) · `Z03` Loss aversion · `Z12` Cognitive dissonance · `C06` Mnemonic acronym · `R17` Ethics review & informed consent · `J03` Bias · `V20` Double diamond / iterative loop (review and repeat) · `X05` Decision tree / expected value · `Z04` Sunk cost fallacy · `G03` Three-dimensional scoring (fit · permission · maintenance) · `J01` Standard error & 95% CI
 
-- **评分**：score=0.729583；complete=0.9417；all5_n=17/24；std_cov_n=12/20（std_cov=0.60）；eff=0.25；diversity=1.00（14 个原始库）；pred_sum=7.642564；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 26 套；13 套内最相近 i=7242（Jaccard 0.786）。
-- **稀有/独特**：rare_n=2（H11、H12）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）、间隔重复（Ebbinghaus）。
-- **六环卡组**：
+## 3 · Set profiles
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | D01·战役法三层次；F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 4 | 1.268137 | 3 | 3 | H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离；V06·逆向 / 反转 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；H12·约束理论瓶颈（TOC）；V07·约束驱动创新 |
-| Verify 验证 | 4 | 1.268137 | 3 | 3 | X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；C06·口诀 / 首字母缩写（mnemonic acronym）；G06·开关式启用与小批量灰度；Y18·分段映射 / 分段函数 |
+The common standards are abbreviated below: **ISO 31000** (risk), **ISO 56002** (innovation management), **Lean/TPS** (Toyota Production System), **MECE/Pyramid** (Minto), **OKR** (Doerr), **OODA** (Boyd), **PDCA/A3** (Deming), **PMBOK** (PMI), **Scrum/Agile/Kanban**, **Pareto 80/20**, **Checklist** (Gawande), **TOC** (Goldratt), **SCQA** (Minto), **Spaced** (Ebbinghaus).
 
-### 3. i=24687（V4-4 · L4 rank 2 · tb rank 7 · 推荐序 3）
+Ring labels: Trigger, Gather, Process, Verify, Deliver, Record.
 
-- **评分**：score=0.729583；complete=0.9417；all5_n=17/24；std_cov_n=12/20（std_cov=0.60）；eff=0.25；diversity=1.00（13 个原始库）；pred_sum=7.642564；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 16 套；13 套内最相近 i=5244（Jaccard 0.786）。
-- **稀有/独特**：rare_n=2（Z12、G16）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、SCQA（Minto）、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）。
-- **六环卡组**：
+### 1. i=28197 (V4-4 · L4 rank 5 · tb rank 1 · rec. rank 1)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | D01·战役法三层次；F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 4 | 1.268137 | 3 | 3 | C19·有损 vs 无损（keep / drop 规则）；G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM） |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；V07·约束驱动创新；Z03·损失厌恶；Z12·认知失调 |
-| Verify 验证 | 4 | 1.268137 | 3 | 3 | X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；G16·心跳与巡检（heartbeat / cron）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.729583; complete=0.9417; all5_n=17/24; std_cov_n=12/20 (std_cov=0.60); eff=0.25; diversity=1.00 (lib_n=14); pred_sum=7.642564; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 23 eliminated; nearest in 13 = i=10701 (Jaccard 0.786).
+- **Rare/unique:** rare_n=2 (H11, G16); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Scrum/Agile/Kanban, Pareto 80/20, Checklist, TOC.
+- **Six rings:**
 
-### 4. i=24743（V4-4 · L4 rank 4 · tb rank 9 · 推荐序 4）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | D01, F06, R16, T11 |
+| Gather | 4 | 1.268137 | 3 | 3 | C19, H08, H17, K09 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, H07, H11, V07 |
+| Verify | 4 | 1.268137 | 3 | 3 | X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, G16, Y18 |
 
-- **评分**：score=0.729583；complete=0.9417；all5_n=17/24；std_cov_n=12/20（std_cov=0.60）；eff=0.25；diversity=1.00（13 个原始库）；pred_sum=7.642564；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 16 套；13 套内最相近 i=7242（Jaccard 0.786）。
-- **稀有/独特**：rare_n=2（H11、H12）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）。
-- **六环卡组**：
+### 2. i=34458 (V4-4 · L4 rank 15 · tb rank 5 · rec. rank 2)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | D01·战役法三层次；F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 4 | 1.268137 | 3 | 3 | C19·有损 vs 无损（keep / drop 规则）；G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM） |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；H12·约束理论瓶颈（TOC）；V07·约束驱动创新 |
-| Verify 验证 | 4 | 1.268137 | 3 | 3 | X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；V20·双钻 / 迭代循环（复盘再走）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.729583; complete=0.9417; all5_n=17/24; std_cov_n=12/20 (std_cov=0.60); eff=0.25; diversity=1.00 (lib_n=14); pred_sum=7.642564; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 26 eliminated; nearest in 13 = i=7242 (Jaccard 0.786).
+- **Rare/unique:** rare_n=2 (H11, H12); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Pareto 80/20, Checklist, TOC, Spaced.
+- **Six rings:**
 
-### 5. i=46071（V4-4 · L4 rank 30 · tb rank 38 · 推荐序 5）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | D01, F06, R16, T11 |
+| Gather | 4 | 1.268137 | 3 | 3 | H08, H17, K09, V06 |
+| Process | 4 | 1.281437 | 4 | 1 | H07, H11, H12, V07 |
+| Verify | 4 | 1.268137 | 3 | 3 | X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, C06, G06, Y18 |
 
-- **评分**：score=0.729583；complete=0.9417；all5_n=17/24；std_cov_n=12/20（std_cov=0.60）；eff=0.25；diversity=1.00（12 个原始库）；pred_sum=7.642564；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 8 套；13 套内最相近 i=10701（Jaccard 0.786）。
-- **稀有/独特**：rare_n=2（Z12、G16）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、SCQA（Minto）、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）。
-- **六环卡组**：
+### 3. i=24687 (V4-4 · L4 rank 2 · tb rank 7 · rec. rank 3)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；R17·伦理审查与知情同意；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 4 | 1.268137 | 3 | 3 | H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离；V06·逆向 / 反转 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；V07·约束驱动创新；Z03·损失厌恶；Z12·认知失调 |
-| Verify 验证 | 4 | 1.268137 | 3 | 3 | X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；G16·心跳与巡检（heartbeat / cron）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.729583; complete=0.9417; all5_n=17/24; std_cov_n=12/20 (std_cov=0.60); eff=0.25; diversity=1.00 (lib_n=13); pred_sum=7.642564; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 16 eliminated; nearest in 13 = i=5244 (Jaccard 0.786).
+- **Rare/unique:** rare_n=2 (Z12, G16); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, SCQA, Scrum/Agile/Kanban, Pareto 80/20, Checklist.
+- **Six rings:**
 
-### 6. i=7242（V6 · L4 rank 219 · tb rank 219 · 推荐序 6）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | D01, F06, R16, T11 |
+| Gather | 4 | 1.268137 | 3 | 3 | C19, G03, H08, H17 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, V07, Z03, Z12 |
+| Verify | 4 | 1.268137 | 3 | 3 | X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, G16, Y18 |
 
-- **评分**：score=0.724615；complete=0.9385；all5_n=18/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（14 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 21 套；13 套内最相近 i=10701（Jaccard 0.793）。
-- **稀有/独特**：rare_n=2（H11、H12）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）、间隔重复（Ebbinghaus）。
-- **六环卡组**：
+### 4. i=24743 (V4-4 · L4 rank 4 · tb rank 9 · rec. rank 4)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；R17·伦理审查与知情同意；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | C19·有损 vs 无损（keep / drop 规则）；G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；H12·约束理论瓶颈（TOC）；V07·约束驱动创新 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；C06·口诀 / 首字母缩写（mnemonic acronym）；G06·开关式启用与小批量灰度；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.729583; complete=0.9417; all5_n=17/24; std_cov_n=12/20 (std_cov=0.60); eff=0.25; diversity=1.00 (lib_n=13); pred_sum=7.642564; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 16 eliminated; nearest in 13 = i=7242 (Jaccard 0.786).
+- **Rare/unique:** rare_n=2 (H11, H12); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Scrum/Agile/Kanban, Pareto 80/20, Checklist, TOC.
+- **Six rings:**
 
-### 7. i=10701（V6 · L4 rank 221 · tb rank 232 · 推荐序 7）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | D01, F06, R16, T11 |
+| Gather | 4 | 1.268137 | 3 | 3 | C19, G03, H08, H17 |
+| Process | 4 | 1.281437 | 4 | 1 | H07, H11, H12, V07 |
+| Verify | 4 | 1.268137 | 3 | 3 | X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, V20, Y18 |
 
-- **评分**：score=0.724615；complete=0.9385；all5_n=18/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（13 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 12 套；13 套内最相近 i=7242（Jaccard 0.793）。
-- **稀有/独特**：rare_n=2（H11、G16）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）。
-- **六环卡组**：
+### 5. i=46071 (V4-4 · L4 rank 30 · tb rank 38 · rec. rank 5)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；R17·伦理审查与知情同意；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离；V06·逆向 / 反转 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；V07·约束驱动创新 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；G16·心跳与巡检（heartbeat / cron）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.729583; complete=0.9417; all5_n=17/24; std_cov_n=12/20 (std_cov=0.60); eff=0.25; diversity=1.00 (lib_n=12); pred_sum=7.642564; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 8 eliminated; nearest in 13 = i=10701 (Jaccard 0.786).
+- **Rare/unique:** rare_n=2 (Z12, G16); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, SCQA, Scrum/Agile/Kanban, Pareto 80/20, Checklist.
+- **Six rings:**
 
-### 8. i=16967（V6 · L4 rank 232 · tb rank 237 · 推荐序 8）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, R17, T11 |
+| Gather | 4 | 1.268137 | 3 | 3 | H08, H17, K09, V06 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, V07, Z03, Z12 |
+| Verify | 4 | 1.268137 | 3 | 3 | X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, G16, Y18 |
 
-- **评分**：score=0.724615；complete=0.9385；all5_n=18/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（13 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 11 套；13 套内最相近 i=7242（Jaccard 0.793）。
-- **稀有/独特**：rare_n=2（H11、H12）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）。
-- **六环卡组**：
+### 6. i=7242 (V6 · L4 rank 219 · tb rank 219 · rec. rank 6)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益）；X05·决策树 / 期望值 |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离；V06·逆向 / 反转 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；H12·约束理论瓶颈（TOC）；V07·约束驱动创新 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；V20·双钻 / 迭代循环（复盘再走）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.724615; complete=0.9385; all5_n=18/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=14); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 21 eliminated; nearest in 13 = i=10701 (Jaccard 0.793).
+- **Rare/unique:** rare_n=2 (H11, H12); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Pareto 80/20, Checklist, TOC, Spaced.
+- **Six rings:**
 
-### 9. i=5244（V6 · L4 rank 359 · tb rank 354 · 推荐序 9）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, R17, T11 |
+| Gather | 5 | 1.268679 | 3 | 3 | C19, G03, H08, H17, K09 |
+| Process | 4 | 1.281437 | 4 | 1 | H07, H11, H12, V07 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, C06, G06, Y18 |
 
-- **评分**：score=0.721923；complete=0.9308；all5_n=17/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（15 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 6 套；13 套内最相近 i=14967（Jaccard 0.793）。
-- **稀有/独特**：rare_n=1（Z12）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、SCQA（Minto）、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）、间隔重复（Ebbinghaus）。
-- **六环卡组**：
+### 7. i=10701 (V6 · L4 rank 221 · tb rank 232 · rec. rank 7)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | D01·战役法三层次；F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离；V06·逆向 / 反转 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；V07·约束驱动创新；Z03·损失厌恶；Z12·认知失调 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；C06·口诀 / 首字母缩写（mnemonic acronym）；G06·开关式启用与小批量灰度；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.724615; complete=0.9385; all5_n=18/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=13); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 12 eliminated; nearest in 13 = i=7242 (Jaccard 0.793).
+- **Rare/unique:** rare_n=2 (H11, G16); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Scrum/Agile/Kanban, Pareto 80/20, Checklist, TOC.
+- **Six rings:**
 
-### 10. i=7164（V6 · L4 rank 365 · tb rank 362 · 推荐序 10）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, R17, T11 |
+| Gather | 5 | 1.268679 | 3 | 3 | G03, H08, H17, K09, V06 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, H07, H11, V07 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, G16, Y18 |
 
-- **评分**：score=0.721923；complete=0.9308；all5_n=17/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（14 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 4 套；13 套内最相近 i=14967（Jaccard 0.793）。
-- **稀有/独特**：rare_n=3（Z12、J03、G16）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、SCQA（Minto）、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）。
-- **六环卡组**：
+### 8. i=16967 (V6 · L4 rank 232 · tb rank 237 · rec. rank 8)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；R17·伦理审查与知情同意；T11·帕累托前沿（预算-收益） |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | C19·有损 vs 无损（keep / drop 规则）；G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；V07·约束驱动创新；Z03·损失厌恶；Z12·认知失调 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；J03·偏差（bias）；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem） |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；G16·心跳与巡检（heartbeat / cron）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.724615; complete=0.9385; all5_n=18/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=13); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 11 eliminated; nearest in 13 = i=7242 (Jaccard 0.793).
+- **Rare/unique:** rare_n=2 (H11, H12); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Scrum/Agile/Kanban, Pareto 80/20, Checklist, TOC.
+- **Six rings:**
 
-### 11. i=14967（V6 · L4 rank 389 · tb rank 377 · 推荐序 11）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, T11, X05 |
+| Gather | 5 | 1.268679 | 3 | 3 | G03, H08, H17, K09, V06 |
+| Process | 4 | 1.281437 | 4 | 1 | H07, H11, H12, V07 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, V20, Y18 |
 
-- **评分**：score=0.721923；complete=0.9308；all5_n=17/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（14 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 1 套；13 套内最相近 i=5244（Jaccard 0.793）。
-- **稀有/独特**：rare_n=2（Z12、G16）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、SCQA（Minto）、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）。
-- **六环卡组**：
+### 9. i=5244 (V6 · L4 rank 359 · tb rank 354 · rec. rank 9)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益）；X05·决策树 / 期望值 |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | C19·有损 vs 无损（keep / drop 规则）；G03·三维评分（匹配·权限·维护）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离；V06·逆向 / 反转 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；V07·约束驱动创新；Z03·损失厌恶；Z12·认知失调 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem）；Z08·过度自信 / 优于平均 |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；G16·心跳与巡检（heartbeat / cron）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.721923; complete=0.9308; all5_n=17/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=15); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 6 eliminated; nearest in 13 = i=14967 (Jaccard 0.793).
+- **Rare/unique:** rare_n=1 (Z12); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, SCQA, Scrum/Agile/Kanban, Pareto 80/20, Checklist, Spaced.
+- **Six rings:**
 
-### 12. i=18450（V6 · L4 rank 399 · tb rank 383 · 推荐序 12）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | D01, F06, R16, T11 |
+| Gather | 5 | 1.268679 | 3 | 3 | G03, H08, H17, K09, V06 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, V07, Z03, Z12 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, C06, G06, Y18 |
 
-- **评分**：score=0.721923；complete=0.9308；all5_n=17/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（14 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 2 套；13 套内最相近 i=10701（Jaccard 0.793）。
-- **稀有/独特**：rare_n=3（H11、J03、G16）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、Scrum / 敏捷 / Kanban、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）。
-- **六环卡组**：
+### 10. i=7164 (V6 · L4 rank 365 · tb rank 362 · rec. rank 10)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益）；Z04·沉没成本谬误 |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | C19·有损 vs 无损（keep / drop 规则）；G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | F19·排队论 / Little 定律；H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；V07·约束驱动创新 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；J03·偏差（bias）；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem） |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；G06·开关式启用与小批量灰度；G16·心跳与巡检（heartbeat / cron）；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.721923; complete=0.9308; all5_n=17/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=14); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 4 eliminated; nearest in 13 = i=14967 (Jaccard 0.793).
+- **Rare/unique:** rare_n=3 (Z12, J03, G16); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, SCQA, Scrum/Agile/Kanban, Pareto 80/20, Checklist.
+- **Six rings:**
 
-### 13. i=22767（V6 · L4 rank 414 · tb rank 396 · 推荐序 13）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, R17, T11 |
+| Gather | 5 | 1.268679 | 3 | 3 | C19, G03, H08, H17, K09 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, V07, Z03, Z12 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, J03, X03, X07, X13 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, G16, Y18 |
 
-- **评分**：score=0.721923；complete=0.9308；all5_n=17/26；std_cov_n=12/20（std_cov=0.60）；eff=0.23；diversity=1.00（14 个原始库）；pred_sum=7.643648；std_n_sum=20；pract_sum=11。
-- **淘汰归属**：NMS 集群 = 代表 1 + 被代表淘汰 0 套；13 套内最相近 i=7242（Jaccard 0.793）。
-- **稀有/独特**：rare_n=3（H11、H12、J03）；universal 卡 12 张；13 套内唯一出现卡 0 张：无。
-- **命中标准（12/20）**：ISO 31000（风险）、ISO 56002（创新管理）、Lean/TPS（丰田精益）、MECE / 金字塔（Minto）、OKR（Doerr）、OODA（Boyd）、PDCA / A3（Deming）、PMBOK / PMI、帕累托 80/20、清单革命（Gawande）、约束理论 TOC（Goldratt）、间隔重复（Ebbinghaus）。
-- **六环卡组**：
+### 11. i=14967 (V6 · L4 rank 389 · tb rank 377 · rec. rank 11)
 
-| 环节 | size | pred | std_n | pract | 卡（uid·名称） |
-|---|---|---|---|---|---|
-| Trigger 触发 | 4 | 1.281437 | 3 | 1 | F06·帕累托前沿（多目标）；R16·里程碑与风险登记；T11·帕累托前沿（预算-收益）；Z04·沉没成本谬误 |
-| Gather 采集 | 5 | 1.268679 | 3 | 3 | G03·三维评分（匹配·权限·维护）；H08·FMEA 与事故树（FTA）；H17·备件与检修窗口（RCM）；K09·原文层与提炼层分离；V06·逆向 / 反转 |
-| Process 处理 | 4 | 1.281437 | 4 | 1 | H07·HAZOP 式风险推演；H11·停机成本 vs 试错成本；H12·约束理论瓶颈（TOC）；V07·约束驱动创新 |
-| Verify 验证 | 5 | 1.268679 | 3 | 3 | J01·标准误与 95% CI；J03·偏差（bias）；X03·贝叶斯思维；X07·5 Whys / 根因分析；X13·事前验尸（Pre-mortem） |
-| Deliver 交付 | 4 | 1.275279 | 4 | 1 | I15·快照 / 回滚；R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）；R15·基金申请（Aims / 逻辑模型）；X09·倒推规划（里程碑） |
-| Record 记录/升级 | 4 | 1.268137 | 3 | 2 | B10·会议与汇报体系；C06·口诀 / 首字母缩写（mnemonic acronym）；G06·开关式启用与小批量灰度；Y18·分段映射 / 分段函数 |
+- **Score:** score=0.721923; complete=0.9308; all5_n=17/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=14); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 1 eliminated; nearest in 13 = i=5244 (Jaccard 0.793).
+- **Rare/unique:** rare_n=2 (Z12, G16); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, SCQA, Scrum/Agile/Kanban, Pareto 80/20, Checklist.
+- **Six rings:**
 
-## 3 · 13 套卡片频次（出现 ≥2 次）
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, T11, X05 |
+| Gather | 5 | 1.268679 | 3 | 3 | C19, G03, H17, K09, V06 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, V07, Z03, Z12 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, X03, X07, X13, Z08 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, G16, Y18 |
 
-- B10·会议与汇报体系：13/13
-- F06·帕累托前沿（多目标）：13/13
-- G06·开关式启用与小批量灰度：13/13
-- H17·备件与检修窗口（RCM）：13/13
-- I15·快照 / 回滚：13/13
-- R09·报告规范（IMRaD / CONSORT / STROBE / PRISMA）：13/13
-- R15·基金申请（Aims / 逻辑模型）：13/13
-- R16·里程碑与风险登记：13/13
-- T11·帕累托前沿（预算-收益）：13/13
-- V07·约束驱动创新：13/13
-- X03·贝叶斯思维：13/13
-- X07·5 Whys / 根因分析：13/13
-- X09·倒推规划（里程碑）：13/13
-- X13·事前验尸（Pre-mortem）：13/13
-- Y18·分段映射 / 分段函数：13/13
-- H08·FMEA 与事故树（FTA）：12/13
-- K09·原文层与提炼层分离：11/13
-- G03·三维评分（匹配·权限·维护）：10/13
-- Z08·过度自信 / 优于平均：10/13
-- F19·排队论 / Little 定律：8/13
-- H07·HAZOP 式风险推演：8/13
-- H11·停机成本 vs 试错成本：8/13
-- J01·标准误与 95% CI：8/13
-- C19·有损 vs 无损（keep / drop 规则）：7/13
-- G16·心跳与巡检（heartbeat / cron）：7/13
-- V06·逆向 / 反转：7/13
-- D01·战役法三层次：5/13
-- H12·约束理论瓶颈（TOC）：5/13
-- Z03·损失厌恶：5/13
-- Z12·认知失调：5/13
-- C06·口诀 / 首字母缩写（mnemonic acronym）：4/13
-- R17·伦理审查与知情同意：4/13
-- J03·偏差（bias）：3/13
-- V20·双钻 / 迭代循环（复盘再走）：2/13
-- X05·决策树 / 期望值：2/13
-- Z04·沉没成本谬误：2/13
+### 12. i=18450 (V6 · L4 rank 399 · tb rank 383 · rec. rank 12)
 
-## 4 · 使用与边界
+- **Score:** score=0.721923; complete=0.9308; all5_n=17/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=14); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 2 eliminated; nearest in 13 = i=10701 (Jaccard 0.793).
+- **Rare/unique:** rare_n=3 (H11, J03, G16); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Scrum/Agile/Kanban, Pareto 80/20, Checklist, TOC.
+- **Six rings:**
 
-- 13 套是**代表集**，不是 13 个互相独立的方案；被淘汰的 146 套各自挂在其中某个代表下（Jaccard≥0.8），换阈值（0.75/0.85/0.9）代表数会变。
-- 推荐序 = 硬门槛池的 tie-break 序；L4 rank 仍保留（如 i=28197 是 L4 rank 5）。分数只区分档位，不区分同档内优劣。
-- 逐卡名称来自 7 词库微卡；标准命中是关键词匹配近似，不是专家标注（沿用 L4 口径）。
-- 要人工终审：先看六环卡组是否贴合你的场景，再看标准与稀有卡；不要只看分数。
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, T11, Z04 |
+| Gather | 5 | 1.268679 | 3 | 3 | C19, G03, H08, H17, K09 |
+| Process | 4 | 1.281437 | 4 | 1 | F19, H07, H11, V07 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, J03, X03, X07, X13 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, G06, G16, Y18 |
 
+### 13. i=22767 (V6 · L4 rank 414 · tb rank 396 · rec. rank 13)
+
+- **Score:** score=0.721923; complete=0.9308; all5_n=17/26; std_cov_n=12/20 (std_cov=0.60); eff=0.23; diversity=1.00 (lib_n=14); pred_sum=7.643648; std_n_sum=20; pract_sum=11.
+- **Cluster:** NMS cluster = 1 representative + 0 eliminated; nearest in 13 = i=7242 (Jaccard 0.793).
+- **Rare/unique:** rare_n=3 (H11, H12, J03); 12 universal cards; no card unique to this set within the 13.
+- **Standards hit (12/20):** ISO 31000, ISO 56002, Lean/TPS, MECE/Pyramid, OKR, OODA, PDCA/A3, PMBOK, Pareto 80/20, Checklist, TOC, Spaced.
+- **Six rings:**
+
+| Ring | Size | pred | std_n | pract | Cards (uid) |
+|---|---:|---:|---:|---:|---|
+| Trigger | 4 | 1.281437 | 3 | 1 | F06, R16, T11, Z04 |
+| Gather | 5 | 1.268679 | 3 | 3 | G03, H08, H17, K09, V06 |
+| Process | 4 | 1.281437 | 4 | 1 | H07, H11, H12, V07 |
+| Verify | 5 | 1.268679 | 3 | 3 | J01, J03, X03, X07, X13 |
+| Deliver | 4 | 1.275279 | 4 | 1 | I15, R09, R15, X09 |
+| Record | 4 | 1.268137 | 3 | 2 | B10, C06, G06, Y18 |
+
+## 4 · Card frequency across the 13 sets (appearing ≥ 2 times)
+
+- 13/13: B10, F06, G06, H17, I15, R09, R15, R16, T11, V07, X03, X07, X09, X13, Y18
+- 12/13: H08
+- 11/13: K09
+- 10/13: G03, Z08
+- 8/13: F19, H07, H11, J01
+- 7/13: C19, G16, V06
+- 5/13: D01, H12, Z03, Z12
+- 4/13: C06, R17
+- 3/13: J03
+- 2/13: V20, X05, Z04
+
+## 5 · Usage and boundaries
+
+- The 13 sets are a **representative set**, not 13 mutually independent options; each of the 146 eliminated sets belongs to one representative (Jaccard ≥ 0.8). Changing the threshold (0.75/0.85/0.9) changes the representative count.
+- Recommendation rank = tie-break order within the hard-gate pool; L4 rank is still kept (e.g. i=28197 is L4 rank 5). Scores separate tiers only, not quality within the same tier.
+- Card names come from the 7-library micro cards; standards hits are approximate keyword matching, not expert labeling (same rubric as L4).
+- For human final review: first check whether the six-ring card set fits your scenario, then standards and rare cards; do not look at score alone.
