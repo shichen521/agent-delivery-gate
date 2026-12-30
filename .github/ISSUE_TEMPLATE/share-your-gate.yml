@@ -1,0 +1,50 @@
+name: Share your gate
+description: Show a real task where you used the delivery gate (success, partial or failure).
+title: "[Gate] "
+labels: ["case study"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing. Please remove credentials, device IDs, customer names, private paths and other sensitive data before submitting.
+  - type: input
+    id: task
+    attributes:
+      label: Task type and size
+      description: e.g. "debugging a build failure, 5 files, one agent" or "data audit, 40 files, 3 parallel lanes"
+    validations:
+      required: true
+  - type: textarea
+    id: before
+    attributes:
+      label: What did you expect to happen without the gate?
+    validations:
+      required: false
+  - type: textarea
+    id: gate
+    attributes:
+      label: The gate you froze
+      description: Paste the five checks or link to a template. If you skipped a field, say which and why.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What actually happened?
+      description: Include evidence if possible — tests, numbers, time spent, rework avoided, or ceremony added.
+    validations:
+      required: true
+  - type: textarea
+    id: failure
+    attributes:
+      label: What did not work?
+      description: Where did the gate help least, get in the way, or miss a wrong deliverable?
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links or attachments
+      description: Optional links to a redacted gate, Record, thread or gist.
+    validations:
+      required: false

@@ -6,6 +6,12 @@ A lightweight, cross-agent workflow that turns "go build this" into frozen deliv
 
 > Practical docs, not a framework. Copy two templates, paste one rule set into your agent platform, and try it on your next non-trivial task.
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v0.1.0-60a5fa.svg)](CHANGELOG.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b.svg)](CONTRIBUTING.md)
+
+![Delivery Gate workflow](assets/delivery-gate-flow.svg)
+
 ## The problem
 
 Agents are fast at producing and slow at asking the right questions first. A vague request turns into a confident deliverable that misses the point, and the review conversation becomes a second project.
@@ -57,6 +63,14 @@ For non-trivial work (multi-step, cross-file, needs parallel audit or review): f
 
 Simple Q&A, single reads and small chat do not need parallel lanes; the gate and Record loop still apply by default.
 
+## 30-second example
+
+| Without a gate | With Delivery Gate |
+|---|---|
+| "Clean up this workspace." → the agent moves files immediately, keeps no rollback manifest, and nobody agreed what "clean" means. | **Gate:** boundary = workspace only; no deletes before a manifest; acceptance = healthcheck passes, move manifest written, every move has a rollback path; stop point = two audit rounds with no new P0/P1 findings and marginal return ≤ 1. **Then act** in bounded lanes, and close with a Record. |
+
+The real redacted example — including acceptance evidence, deviations and upgraded criteria — is in [`docs/record-20261230.md`](docs/record-20261230.md).
+
 ## What's in the box
 
 | File | What it gives you |
@@ -70,6 +84,14 @@ Simple Q&A, single reads and small chat do not need parallel lanes; the gate and
 | [`docs/13-sets-variant-table.md`](docs/13-sets-variant-table.md) | The 13-set comparison table with the J01 hard split and tie-break note |
 | [`docs/pending-card-draft.md`](docs/pending-card-draft.md) | A five-part distilled lesson card (draft; approval left to the human) |
 | [`evidence/rule-load-test-20261230.md`](evidence/rule-load-test-20261230.md) | Cross-platform rule-loading test matrix, commands, exit codes and limits |
+| [`docs/launch-kit.md`](docs/launch-kit.md) | Short posts for sharing the workflow (Show HN, Reddit, X, dev.to, LinkedIn) |
+| [`assets/delivery-gate-flow.svg`](assets/delivery-gate-flow.svg) | The workflow diagram used at the top of this README |
+| [`assets/social-preview.png`](assets/social-preview.png) | 1200×630 social-preview card for GitHub and share links |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to send useful feedback and what makes a good case study |
+| [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE) | Issue forms for case studies, platform adaptations and counterexamples |
+| [`CHANGELOG.md`](CHANGELOG.md) | Version history |
+| [`CITATION.cff`](CITATION.cff) | Citation metadata for using or adapting the workflow |
+| [`LICENSE`](LICENSE) | MIT license |
 
 ## Use it in 60 seconds
 
@@ -104,7 +126,7 @@ Commands, exit codes and raw observations are in [`evidence/rule-load-test-20261
 8. **Case-data dependency.** The 13 candidate skeletons come from a specific 70015-card lexicon and an L4/L5 scoring rubric; fields and card IDs do not transfer directly to other domains. The original workspace data is not public.
 9. **Local path assumptions.** Docs use `~` / `%APPDATA%` / `%LOCALAPPDATA%` for typical locations, but platform versions, install styles (portable, container, remote) differ; verify against official docs and your own test before rollout.
 10. **Redaction may be imperfect.** Device addresses, adb serials, internal storage paths and memory-vault paths were removed before publishing; relative paths and case numbers remain. Report any leak via an Issue.
-11. **No formal open-source license.** No license is attached yet; check reuse/distribution rights before copying. If you need a clear license, open an Issue.
+11. **License covers reuse, not correctness.** Docs and templates are released under the MIT License (see [`LICENSE`](LICENSE)); this grants permission to reuse and adapt, not a warranty that the workflow improves outcomes. Reuse at your own judgment, and cite the repository if you build on it.
 12. **Maintenance status.** This is a methodology package and a one-run record, not a production tool or a long-term maintained product.
 
 ## Feedback wanted
@@ -118,7 +140,13 @@ The most useful feedback is a concrete failure or improvement, not "looks good":
 - **Plateau detection:** how should ε/patience be chosen for different tasks to avoid stopping too early or looping without value?
 - **Record loop:** what makes deviation review actually change criteria instead of becoming paperwork?
 
-Open an Issue with a counterexample, a failed run, an adapted template or a platform note.
+Open an Issue with a counterexample, a failed run, an adapted template or a platform note. For open-ended discussion, use [Discussions](https://github.com/shichen521/agent-delivery-gate/discussions). Ready-to-post launch copy is in [`docs/launch-kit.md`](docs/launch-kit.md).
+
+## Release and citation
+
+- **Version:** v0.1.0 (2026-12-30) — see [`CHANGELOG.md`](CHANGELOG.md).
+- **Citation:** use [`CITATION.cff`](CITATION.cff) or cite `shichen521 (2026), Delivery Gate, https://github.com/shichen521/agent-delivery-gate`.
+- **License:** MIT — see [`LICENSE`](LICENSE).
 
 ## Notes
 

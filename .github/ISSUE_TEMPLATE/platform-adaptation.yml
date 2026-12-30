@@ -1,0 +1,50 @@
+name: Platform adaptation
+description: Report a platform, global-rule path, load test or gap for an agent tool.
+title: "[Platform] "
+labels: ["platform"]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      description: e.g. "Claude Code 2.1.358" or "Codex 0.180.0"
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Global rule file path
+      description: Where does this platform read global instructions?
+    validations:
+      required: true
+  - type: dropdown
+    id: load
+    attributes:
+      label: Did the platform load the rule in a real test?
+      options:
+        - "Yes — observed in output or system prompt"
+        - "No — file written, not load-tested"
+        - "No — tested and failed"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Commands, exit codes, the test prompt and a short output excerpt (redact secrets).
+    validations:
+      required: true
+  - type: textarea
+    id: gaps
+    attributes:
+      label: Gaps and caveats
+      description: Precedence issues, character limits, append-vs-overwrite behavior, surfaces not tested.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested doc or rule change
+    validations:
+      required: false

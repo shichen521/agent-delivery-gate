@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or adapt this workflow, please cite it with the metadata below."
+title: "Delivery Gate: a cross-agent workflow for planning, executing and reviewing AI-agent work"
+type: software
+authors:
+  - name: "shichen521"
+version: "0.1.0"
+date-released: 2026-12-30
+url: "https://github.com/shichen521/agent-delivery-gate"
+repository-code: "https://github.com/shichen521/agent-delivery-gate"
+license: MIT
+abstract: "A practical delivery-gate workflow for AI agents: freeze deliverables and acceptance criteria, grill the plan, execute in small parallel lanes, and close with a Record loop. Includes templates, cross-platform global rule files, a case study on 13 candidate configurations, rule-loading evidence and honest limitations."
+keywords:
+  - AI agents
+  - agent workflow
+  - delivery gate
+  - prompt engineering
+  - methodology
+  - LLM

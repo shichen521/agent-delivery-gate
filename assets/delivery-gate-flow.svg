@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">Delivery Gate workflow</title>
+  <desc id="desc">A five-step workflow: freeze the gate, grill the plan, act in at most three lanes, record outputs, then decide at the plateau.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#13233a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <style>
+      .kicker { font: 600 15px Arial, Helvetica, sans-serif; letter-spacing: 2.5px; fill: #2dd4bf; }
+      .h1 { font: 700 34px Arial, Helvetica, sans-serif; fill: #f8fafc; }
+      .sub { font: 400 16px Arial, Helvetica, sans-serif; fill: #cbd5e1; }
+      .step { font: 700 15px Arial, Helvetica, sans-serif; fill: #0b1220; }
+      .body { font: 400 13px Arial, Helvetica, sans-serif; fill: #e2e8f0; }
+      .small { font: 400 12px Arial, Helvetica, sans-serif; fill: #94a3b8; }
+      .arrow { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="470" rx="20" fill="url(#bg)"/>
+  <text x="48" y="52" class="kicker">DELIVERY GATE · CROSS-AGENT WORKFLOW</text>
+  <text x="48" y="94" class="h1">Make AI agents earn the right to act.</text>
+  <text x="48" y="122" class="sub">Freeze the gate → grill the plan → bounded execution → Record loop</text>
+
+  <g transform="translate(48,162)" filter="url(#shadow)">
+    <rect width="176" height="232" rx="16" fill="#f1f5f9"/>
+    <rect width="176" height="38" rx="16" fill="url(#accent)"/>
+    <rect y="22" width="176" height="16" fill="url(#accent)"/>
+    <text x="16" y="25" class="step">1 · FREEZE THE GATE</text>
+    <text x="16" y="66" class="body" fill="#0f172a" font-weight="700">Before any action</text>
+    <text x="16" y="92" class="body" style="fill:#334155">Problem + boundary</text>
+    <text x="16" y="114" class="body" style="fill:#334155">6 deliverables</text>
+    <text x="16" y="136" class="body" style="fill:#334155">Acceptance ruler</text>
+    <text x="16" y="158" class="body" style="fill:#334155">Return curve + stop</text>
+    <text x="16" y="180" class="body" style="fill:#334155">Evidence (source + gap)</text>
+    <text x="16" y="206" class="small" style="fill:#475569">permission to act</text>
+  </g>
+
+  <path d="M 232 278 L 250 278" class="arrow"/>
+
+  <g transform="translate(260,162)" filter="url(#shadow)">
+    <rect width="176" height="232" rx="16" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+    <rect width="176" height="38" rx="16" fill="url(#accent)"/>
+    <rect y="22" width="176" height="16" fill="url(#accent)"/>
+    <text x="16" y="25" class="step">2 · GRILL THE PLAN</text>
+    <text x="16" y="66" class="body" font-weight="700">5 alignment checks</text>
+    <text x="16" y="96" class="body">Problem definition agreed</text>
+    <text x="16" y="118" class="body">Benchmark = acceptance ruler</text>
+    <text x="16" y="140" class="body">Curve + architecture drawable</text>
+    <text x="16" y="162" class="body">Open questions closed / risk</text>
+    <text x="16" y="184" class="body">Criteria + stop condition fixed</text>
+    <text x="16" y="214" class="small">then, and only then, act</text>
+  </g>
+
+  <path d="M 444 278 L 462 278" class="arrow"/>
+
+  <g transform="translate(472,162)" filter="url(#shadow)">
+    <rect width="176" height="232" rx="16" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+    <rect width="176" height="38" rx="16" fill="#60a5fa"/>
+    <rect y="22" width="176" height="16" fill="#60a5fa"/>
+    <text x="16" y="25" class="step">3 · ACT IN LANES</text>
+    <text x="16" y="66" class="body" font-weight="700">Non-trivial work by default</text>
+    <text x="16" y="96" class="body">At most 3 parallel lanes</text>
+    <text x="16" y="118" class="body">Each lane owns explicit</text>
+    <text x="16" y="140" class="body">output paths</text>
+    <text x="16" y="162" class="body">Lead merges + cross-questions</text>
+    <text x="16" y="184" class="body">No lane writes outside scope</text>
+    <text x="16" y="214" class="small">simple tasks: no forced lanes</text>
+  </g>
+
+  <path d="M 656 278 L 674 278" class="arrow"/>
+
+  <g transform="translate(684,162)" filter="url(#shadow)">
+    <rect width="212" height="232" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+    <rect width="212" height="38" rx="16" fill="#f59e0b"/>
+    <rect y="22" width="212" height="16" fill="#f59e0b"/>
+    <text x="16" y="25" class="step">4 · RECORD LOOP</text>
+    <text x="16" y="66" class="body" font-weight="700">Close the round</text>
+    <text x="16" y="96" class="body">Outputs with evidence</text>
+    <text x="16" y="118" class="body">Deviations: missed / moved</text>
+    <text x="16" y="140" class="body">Upgrade criteria</text>
+    <text x="16" y="162" class="body">Plateau call</text>
+    <text x="16" y="184" class="body">Continue / downgrade / stop</text>
+    <text x="16" y="214" class="small">stop when marginal return stops rising</text>
+  </g>
+
+  <path d="M 904 278 L 922 278" class="arrow"/>
+
+  <g transform="translate(932,162)" filter="url(#shadow)">
+    <rect width="220" height="232" rx="16" fill="#f1f5f9"/>
+    <rect width="220" height="38" rx="16" fill="url(#accent)"/>
+    <rect y="22" width="220" height="16" fill="url(#accent)"/>
+    <text x="16" y="25" class="step">5 · DELIVER + SHARE</text>
+    <text x="16" y="66" class="body" style="fill:#0f172a" font-weight="700">Report + publish</text>
+    <text x="16" y="92" class="body" style="fill:#334155">Templates to copy</text>
+    <text x="16" y="114" class="body" style="fill:#334155">Cross-platform rule paths</text>
+    <text x="16" y="136" class="body" style="fill:#334155">Case study + evidence</text>
+    <text x="16" y="158" class="body" style="fill:#334155">Honest limitations</text>
+    <text x="16" y="180" class="body" style="fill:#334155">Feedback → next version</text>
+    <text x="16" y="208" class="small" style="fill:#475569">github.com/shichen521/agent-delivery-gate</text>
+  </g>
+
+  <text x="48" y="438" class="small">MIT-licensed docs + templates · single-day practice package, not a controlled study · read the limitations first</text>
+</svg>

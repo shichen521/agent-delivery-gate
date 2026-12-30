@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Share your gate or ask a question
+    url: https://github.com/shichen521/agent-delivery-gate/discussions
+    about: Open-ended feedback, worked gates and "how do you use it" questions.
+  - name: Read the limitations first
+    url: https://github.com/shichen521/agent-delivery-gate#honest-limitations-read-first
+    about: Scope, evidence strength and known gaps before reporting.

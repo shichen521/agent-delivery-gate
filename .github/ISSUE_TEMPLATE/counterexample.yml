@@ -1,0 +1,39 @@
+name: Counterexample or failure report
+description: Show where the delivery gate added ceremony, slowed work, or failed to prevent a bad deliverable.
+title: "[Counterexample] "
+labels: ["counterexample"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Which claim or rule did not hold?
+      description: Quote the README/doc sentence or describe the behavior you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Concrete task, sequence of events and the outcome. Redact private data.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction or evidence
+      description: The prompt, gate file, Record excerpt, command output or a minimal example.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why do you think it failed?
+      description: Optional hypothesis — missing criterion, too much overhead, conflict with other rules, platform behavior.
+    validations:
+      required: false
+  - type: textarea
+    id: fix
+    attributes:
+      label: What change would make it useful?
+    validations:
+      required: false
