@@ -3,6 +3,13 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2027-01-02
+
+### Added
+
+- `tools/penalty_model.py`: math penalty-function lens scorer — `S = 10·exp(−(0.6·g_core + 0.4·g_phys))`, stdlib only; `tools/test_penalty_model.py` (20 fixture tests, all pass).
+- `docs/record-20270102.md`: worked protection layer for agent session logs (watchdog → auto-repair → strict replay → hash chain → off-host anchor → two channels → ack), 16 sub-tasks across the six rings; 28-lens score 6.45 → 9.15 with explicit penalty terms.
+
 ## [0.4.5] - 2027-01-01
 
 ### Added

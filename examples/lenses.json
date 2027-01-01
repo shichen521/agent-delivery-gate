@@ -1,0 +1,232 @@
+{
+ "weights": {
+  "core": 0.6,
+  "phys": 0.4
+ },
+ "lenses": [
+  {
+   "lens": "工程学",
+   "g_core_pre": 0.3,
+   "g_phys_pre": 0.35,
+   "g_core_post": 0.08,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "控制论",
+   "g_core_pre": 0.35,
+   "g_phys_pre": 0.45,
+   "g_core_post": 0.07,
+   "g_phys_post": 0.04,
+   "why": ""
+  },
+  {
+   "lens": "临床医学",
+   "g_core_pre": 0.2,
+   "g_phys_pre": 0.35,
+   "g_core_post": 0.05,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "法学",
+   "g_core_pre": 0.5,
+   "g_phys_pre": 0.6,
+   "g_core_post": 0.12,
+   "g_phys_post": 0.06,
+   "why": ""
+  },
+  {
+   "lens": "会计",
+   "g_core_pre": 0.45,
+   "g_phys_pre": 0.55,
+   "g_core_post": 0.12,
+   "g_phys_post": 0.08,
+   "why": ""
+  },
+  {
+   "lens": "军事",
+   "g_core_pre": 0.35,
+   "g_phys_pre": 0.5,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.05,
+   "why": ""
+  },
+  {
+   "lens": "生态学",
+   "g_core_pre": 0.6,
+   "g_phys_pre": 0.65,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.03,
+   "why": ""
+  },
+  {
+   "lens": "心理学",
+   "g_core_pre": 0.45,
+   "g_phys_pre": 0.55,
+   "g_core_post": 0.06,
+   "g_phys_post": 0.03,
+   "why": ""
+  },
+  {
+   "lens": "经济学",
+   "g_core_pre": 0.15,
+   "g_phys_pre": 0.25,
+   "g_core_post": 0.08,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "情报学",
+   "g_core_pre": 0.3,
+   "g_phys_pre": 0.3,
+   "g_core_post": 0.08,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "认识论",
+   "g_core_pre": 0.35,
+   "g_phys_pre": 0.3,
+   "g_core_post": 0.08,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "精算/风险",
+   "g_core_pre": 0.55,
+   "g_phys_pre": 0.65,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.03,
+   "why": ""
+  },
+  {
+   "lens": "管理学",
+   "g_core_pre": 0.4,
+   "g_phys_pre": 0.35,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.12,
+   "why": ""
+  },
+  {
+   "lens": "博弈论/机制",
+   "g_core_pre": 0.5,
+   "g_phys_pre": 0.45,
+   "g_core_post": 0.08,
+   "g_phys_post": 0.08,
+   "why": ""
+  },
+  {
+   "lens": "RAMS",
+   "g_core_pre": 0.35,
+   "g_phys_pre": 0.4,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.05,
+   "why": ""
+  },
+  {
+   "lens": "软件度量",
+   "g_core_pre": 0.45,
+   "g_phys_pre": 0.45,
+   "g_core_post": 0.12,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "人因工程",
+   "g_core_pre": 0.55,
+   "g_phys_pre": 0.4,
+   "g_core_post": 0.07,
+   "g_phys_post": 0.04,
+   "why": ""
+  },
+  {
+   "lens": "可视化",
+   "g_core_pre": 0.35,
+   "g_phys_pre": 0.5,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.12,
+   "why": ""
+  },
+  {
+   "lens": "档案学",
+   "g_core_pre": 0.35,
+   "g_phys_pre": 0.4,
+   "g_core_post": 0.06,
+   "g_phys_post": 0.08,
+   "why": ""
+  },
+  {
+   "lens": "语用学",
+   "g_core_pre": 0.6,
+   "g_phys_pre": 0.45,
+   "g_core_post": 0.15,
+   "g_phys_post": 0.16,
+   "why": ""
+  },
+  {
+   "lens": "韧性工程",
+   "g_core_pre": 0.4,
+   "g_phys_pre": 0.4,
+   "g_core_post": 0.08,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "威胁建模",
+   "g_core_pre": 0.65,
+   "g_phys_pre": 0.55,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.08,
+   "why": ""
+  },
+  {
+   "lens": "数理统计",
+   "g_core_pre": 0.6,
+   "g_phys_pre": 0.4,
+   "g_core_post": 0.12,
+   "g_phys_post": 0.12,
+   "why": ""
+  },
+  {
+   "lens": "形式化",
+   "g_core_pre": 0.6,
+   "g_phys_pre": 0.55,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "排队论",
+   "g_core_pre": 0.4,
+   "g_phys_pre": 0.4,
+   "g_core_post": 0.06,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "复杂网络",
+   "g_core_pre": 0.5,
+   "g_phys_pre": 0.55,
+   "g_core_post": 0.1,
+   "g_phys_post": 0.05,
+   "why": ""
+  },
+  {
+   "lens": "UX",
+   "g_core_pre": 0.6,
+   "g_phys_pre": 0.35,
+   "g_core_post": 0.08,
+   "g_phys_post": 0.04,
+   "why": ""
+  },
+  {
+   "lens": "STS/社会学",
+   "g_core_pre": 0.55,
+   "g_phys_pre": 0.45,
+   "g_core_post": 0.15,
+   "g_phys_post": 0.16,
+   "why": ""
+  }
+ ]
+}
