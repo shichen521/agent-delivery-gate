@@ -313,6 +313,26 @@ def main():
            "fails": [r["check"] for r in hard_fail], "inventory": list(inv)}
     if live and not a.no_history:
         STATE.mkdir(parents=True, exist_ok=True)
+        # v2.9：Record→Trigger 回读 DECISION；新 FAIL 到达时把 STOP 改回 FIX 并重新启用周期任务；已恢复则归档 ESCALATE
+        try:
+            dec_file = STATE / "DECISION.txt"
+            dec_prev = dec_file.read_text(encoding="utf-8").strip() if dec_file.exists() else ""
+            rec["decision_seen"] = dec_prev
+            if dec_prev == "STOP" and hard_fail:
+                dec_file.write_text("FIX", encoding="utf-8")
+                rec["decision_action"] = "STOP->FIX (new FAIL observed)"
+                if (STATE / "STOPPED.flag").exists():
+                    (STATE / "STOPPED.flag").unlink()
+                try:
+                    subprocess.run(["schtasks", "/change", "/tn", "Agent-Config-Audit", "/enable"], timeout=30, capture_output=True)
+                except Exception:
+                    pass
+            esc = STATE / "ESCALATE.txt"
+            if esc.exists() and not hard_fail:
+                esc.replace(STATE / ("ESCALATE.resolved-" + datetime.datetime.now().strftime("%Y%m%d-%H%M%S") + ".txt"))
+                rec["escalate_resolved"] = True
+        except Exception:
+            pass
         prev = None
         try:
             lines = [l for l in (STATE / "history.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]

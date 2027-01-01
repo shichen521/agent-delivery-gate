@@ -3,6 +3,12 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] - 2027-01-01
+
+### Changed
+
+- Sync `tools/agent_config_audit.py`: reads `DECISION.txt` (STOP + new FAIL → FIX and re-enable scheduled task); archives resolved `ESCALATE.txt`.
+
 ## [0.4.1] - 2027-01-01
 
 ### Changed
