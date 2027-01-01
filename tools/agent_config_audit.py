@@ -341,6 +341,17 @@ def main():
         except Exception:
             rec["escalations"] = []
         rec["coverage"] = {"structured_channels": 6, "scanned_files_other": SCANNED["other"], "inventory": len(inv)}
+        if hard_fail and not a.no_notify:
+            try:
+                ps = ("Add-Type -AssemblyName System.Windows.Forms;"
+                      "$n=New-Object System.Windows.Forms.NotifyIcon;"
+                      "$n.Icon=[System.Drawing.SystemIcons]::Warning;$n.Visible=$true;"
+                      "$n.ShowBalloonTip(5000,'agent-config-audit FAIL'," + json.dumps(("; ".join(rec["fails"]) + (" | ESCALATE: " + "; ".join(rec.get("escalations", [])) if rec.get("escalations") else ""))[:200], ensure_ascii=False) + ",'Warning');"
+                      "Start-Sleep -Seconds 2;$n.Dispose()")
+                nr = subprocess.run(["powershell", "-NoProfile", "-Command", ps], timeout=20, capture_output=True)
+                rec["notify_rc"] = nr.returncode
+            except Exception:
+                rec["notify_rc"] = -1
         with open(STATE / "history.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         (STATE / "last.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -348,16 +359,6 @@ def main():
             (STATE / "ESCALATE.txt").write_text(json.dumps({"ts": rec["ts"], "escalations": rec["escalations"]}, ensure_ascii=False), encoding="utf-8")
         if hard_fail:
             (STATE / "ALERT.txt").write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
-            if not a.no_notify:
-                try:
-                    ps = ("Add-Type -AssemblyName System.Windows.Forms;"
-                          "$n=New-Object System.Windows.Forms.NotifyIcon;"
-                          "$n.Icon=[System.Drawing.SystemIcons]::Warning;$n.Visible=$true;"
-                          "$n.ShowBalloonTip(5000,'agent-config-audit FAIL'," + json.dumps(("; ".join(rec["fails"]) + (" | ESCALATE: " + "; ".join(rec.get("escalations", [])) if rec.get("escalations") else ""))[:200], ensure_ascii=False) + ",'Warning');"
-                          "Start-Sleep -Seconds 2;$n.Dispose()")
-                    subprocess.run(["powershell", "-NoProfile", "-Command", ps], timeout=20, capture_output=True)
-                except Exception:
-                    pass
     if a.json:
         print(json.dumps({"summary": rec, "results": results}, ensure_ascii=False, indent=1))
     elif a.quiet:

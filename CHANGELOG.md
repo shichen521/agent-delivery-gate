@@ -3,6 +3,12 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2027-01-01
+
+### Changed
+
+- Sync `tools/agent_config_audit.py` with the upstream skill: records `notify_rc` on FAIL (verified 0 in a real fail drill), env-overridable knowledge-base dirs, whole-log `model=` capture (any model name, passthrough counted separately).
+
 ## [0.4.0] - 2027-01-01
 
 ### Added
