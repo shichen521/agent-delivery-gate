@@ -2,7 +2,9 @@
 
 Goal: make the Delivery Gate + Agent joint work (default) a global default instruction on every agent platform, not a rule that only works inside one workspace.
 
-## Final locations (2026-12-30)
+## Final locations (2026-12-30; workflow text updated to the 15+1 six-ring flow on 2026-12-31)
+
+> The loading evidence in `evidence/rule-load-test-20261230.md` was collected against the v0.1.0 gate wording on 2026-12-30. After the 2026-12-31 workflow update, use the new prompt below; the re-test result is in `evidence/rule-load-test-20261231.md`.
 
 | Platform | Global rule file | Merge style | Status |
 |---|---|---|---|
@@ -30,7 +32,7 @@ Goal: make the Delivery Gate + Agent joint work (default) a global default instr
 
 Start each platform once in headless mode from an isolated empty directory, with the same prompt (read no files, call no tools):
 
-> Read no files and call no tools. Answer: 1) Does your global instructions include the title "Global agent work rules (user-defined, 2026-12-30)"? Write "yes" or "no". 2) If the component name is visible, quote the main-chain words "split problem -> map to industry -> benchmark industry standards" verbatim. 3) Is there a section "Agent joint work (default)"? Write "yes" or "no". Keep it to three lines or fewer.
+> Read no files and call no tools. Answer: 1) Does your global instructions include the title "Global agent work rules (user-defined, 2026-12-30; workflow updated 2026-12-31)"? Write "yes" or "no". 2) If the component name is visible, quote the phrases "15+1" and "six-ring" verbatim. 3) Is there a section "Agent joint work (default)"? Write "yes" or "no". Keep it to three lines or fewer.
 
 The result matrix is in [`evidence/rule-load-test-20261230.md`](../evidence/rule-load-test-20261230.md).
 

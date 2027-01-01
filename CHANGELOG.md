@@ -3,6 +3,28 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- Mandatory **0.5 benchmark look-up** step (standards / leading official implementations / academic papers) with **evidence grades A/B/C** in `README.md`, `docs/delivery-gate.md`, `templates/gate-template.md` and `templates/global-rules-template.md`.
+- **Intermediate iteration** section: inner loop (change -> verify + regression -> judge -> log), four iteration signals, L1-L4 ladder, outer loop delta and regression-break count.
+- **Unified plateau rule**: >= 3 data points and the last two adjacent deltas = 0 (integer form of the <= 0.2 pt / <= 5% rule); DECISION values CONTINUE / FIX / ESCALATE / STOP.
+- **Weakest-ring re-judgement** rule: never inherit the previous task's weakest ring.
+
+### Changed
+
+- `templates/gate-template.md`: benchmark table gains Location + Evidence-grade columns; new 5b iteration-plan block; epsilon/patience line replaced by the unified plateau rule.
+
+## [0.2.0] - 2026-12-31
+
+### Changed
+
+- **Default workflow replaced with the delivery gate + 15+1 six-ring flow** (`README.md`, `docs/delivery-gate.md`, `templates/global-rules-template.md`, `templates/gate-template.md`): five gate deliverables → name the weakest ring (Trigger → Gather → Process → Verify → Deliver → Record) → pick 1 set (J01 hard split: statistics/confidence → V6, else V4-4) → take **15+1** (15 shared skeleton cards + 1 on-demand variant card; full set 24 / 26 cards) → lay the cards into the six rings as a module · stage · role · trigger · tool combination card table → grill → act → Record loop.
+- The old "main chain" wording (split problem → map industry → benchmark → curve → grill → act → Record) was removed from the rule text and all templates.
+- `docs/platform-rules.md`: load-test prompt updated to the 15+1 wording; noted that the 2026-12-30 load-test evidence applies to the v0.1.0 wording.
+- Local global rule files on all 7 platforms were updated to the new wording on 2026-12-31.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

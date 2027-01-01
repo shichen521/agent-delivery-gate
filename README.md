@@ -7,7 +7,7 @@ A lightweight, cross-agent workflow that turns "go build this" into frozen deliv
 > Practical docs, not a framework. Copy two templates, paste one rule set into your agent platform, and try it on your next non-trivial task.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.1.0-60a5fa.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.2.0-60a5fa.svg)](CHANGELOG.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b.svg)](CONTRIBUTING.md)
 
 ![Delivery Gate workflow](assets/delivery-gate-flow.svg)
@@ -24,26 +24,40 @@ Delivery Gate treats **planning clarity as a prerequisite for execution**, not a
 
 ## How it works
 
-**Main chain**
+**Default flow: delivery gate → 15+1 six-ring card set**
 
 ```text
-Split the problem
-  → map it to an industry/domain
-  → benchmark standards / leaders / papers
-  → apply an effort–return curve and a modular architecture
+Gate: five deliverables (problem · paradigm · acceptance ruler · curve+stop · open questions)
+  → 0.5 benchmark look-up (standards / official implementations / papers, evidence grade A/B/C)
+  → name the weakest ring in the six-ring skeleton (re-judged for this task)
+    (Trigger → Gather → Process → Verify → Deliver → Record)
+  → pick 1 set from the L5 recommendation pool (J01 hard split: statistics/confidence → V6, else V4-4)
+  → take 15+1: 15 shared skeleton cards + 1 on-demand variant card
+    (the full set is 24 cards in V4-4 or 26 in V6)
+  → lay the cards into the six rings: module · stage · role · trigger · tool combination
+  → effort–return curve + plateau stop point (>= 3 data points, last two adjacent deltas = 0)
   → grill the plan (are we aligned?)
-  → act
+  → act in bounded lanes
   → Record loop: outputs → deviations → upgraded criteria
 ```
 
-**Six deliverables every gate must produce**
+**Five gate deliverables (missing one = no gate pass)**
 
 1. Problem statement + boundaries + return metric
 2. Paradigm and vocabulary (the industry map)
 3. Acceptance ruler + gap list
 4. Effort–effective-return curve + plateau stop point
-5. Module · stage · role · trigger · tool combination
-6. Open questions + closure decisions
+5. Open questions + closure decisions
+
+**The six rings and the weakest ring**
+
+The workflow skeleton has six rings: **Trigger → Gather → Process → Verify → Deliver → Record**. Pick the weakest ring — not by discipline label. A ring that design can still fill is not the weakest; **the ring whose real data cannot be filled is**. Re-judge it for every task — never inherit the previous task's weakest ring.
+
+**Pick 1 set and take 15+1**
+
+- **J01 hard split:** V6-group sets all include `J01 Standard error & 95% CI`; V4-4 sets never do. If the weakest ring touches statistical definitions, confidence or error bars → V6; otherwise → V4-4.
+- Every set = **15 shared skeleton cards** (common to all sets, mandatory) + variant cards (9 in V4-4, 11 in V6).
+- **15+1** = the 15 shared skeleton cards + 1 on-demand variant card → 16 cards minimum mandatory; the full set is 24 / 26 cards. Fill the full set into the six rings as a **module · stage · role · trigger · tool combination** card table.
 
 **Five "are we aligned?" checks**
 
@@ -75,7 +89,7 @@ The real redacted example — including acceptance evidence, deviations and upgr
 
 | File | What it gives you |
 |---|---|
-| [`docs/delivery-gate.md`](docs/delivery-gate.md) | The full workflow: chain, six deliverables, evidence rule, five checks, joint-work defaults, Record loop |
+| [`docs/delivery-gate.md`](docs/delivery-gate.md) | The full workflow: gate deliverables, weakest ring, 15+1 six-ring card table, evidence rule, five checks, joint-work defaults, Record loop |
 | [`docs/platform-rules.md`](docs/platform-rules.md) | Where to put the global rule on each agent platform (DSH, Claude Code, Codex, OpenCode, Hermes Agent, Zed, Gemini CLI) |
 | [`templates/gate-template.md`](templates/gate-template.md) | A copy-paste gate to fill before acting |
 | [`templates/global-rules-template.md`](templates/global-rules-template.md) | A copy-paste global rule set for your platform |
@@ -84,6 +98,7 @@ The real redacted example — including acceptance evidence, deviations and upgr
 | [`docs/13-sets-variant-table.md`](docs/13-sets-variant-table.md) | The 13-set comparison table with the J01 hard split and tie-break note |
 | [`docs/pending-card-draft.md`](docs/pending-card-draft.md) | A five-part distilled lesson card (draft; approval left to the human) |
 | [`evidence/rule-load-test-20261230.md`](evidence/rule-load-test-20261230.md) | Cross-platform rule-loading test matrix, commands, exit codes and limits |
+| [`evidence/rule-load-test-20261231.md`](evidence/rule-load-test-20261231.md) | Re-test after the 15+1 workflow update: files changed and load status per platform |
 | [`docs/launch-kit.md`](docs/launch-kit.md) | Short posts for sharing the workflow (Show HN, Reddit, X, dev.to, LinkedIn) |
 | [`assets/delivery-gate-flow.svg`](assets/delivery-gate-flow.svg) | The workflow diagram used at the top of this README |
 | [`assets/social-preview.png`](assets/social-preview.png) | 1200×630 social-preview card for GitHub and share links |
@@ -100,7 +115,7 @@ The real redacted example — including acceptance evidence, deviations and upgr
 3. **Act in bounded lanes.** Non-trivial tasks: at most 3 parallel lanes, each owning explicit output paths; the lead integrates and cross-checks.
 4. **Close with a Record.** Use the format in [`docs/record-20261230.md`](docs/record-20261230.md): acceptance ticks, outputs, deviations, upgraded criteria, plateau call, continue/downgrade/stop.
 
-## Field test snapshot (2026-12-30)
+## Field test snapshot (2026-12-30; workflow updated 2026-12-31)
 
 | Platform | Global rule file | Load status |
 |---|---|---|
@@ -144,7 +159,7 @@ Open an Issue with a counterexample, a failed run, an adapted template or a plat
 
 ## Release and citation
 
-- **Version:** v0.1.0 (2026-12-30) — see [`CHANGELOG.md`](CHANGELOG.md).
+- **Version:** v0.2.0 (2026-12-31) — see [`CHANGELOG.md`](CHANGELOG.md).
 - **Citation:** use [`CITATION.cff`](CITATION.cff) or cite `shichen521 (2026), Delivery Gate, https://github.com/shichen521/agent-delivery-gate`.
 - **License:** MIT — see [`LICENSE`](LICENSE).
 

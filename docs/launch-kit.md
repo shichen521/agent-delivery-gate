@@ -14,7 +14,7 @@ I kept watching coding agents produce confident deliverables that missed the poi
 
 Delivery Gate is a small workflow I extracted from that frustration:
 
-1. Before acting, write a one-page gate: problem and boundaries, six deliverables, an effort–return curve with a plateau stop point, and acceptance criteria.
+1. Before acting, write a one-page gate: problem and boundaries, five gate deliverables, the weakest ring in the six-ring skeleton (Trigger → Gather → Process → Verify → Deliver → Record), a 15+1 card set (15 shared skeleton cards + 1 on-demand variant) laid into the six rings, an effort–return curve with a plateau stop point, and acceptance criteria.
 2. Grill the plan once with five "are we aligned?" checks.
 3. For non-trivial work, run at most 3 parallel lanes, each with explicit output paths.
 4. Close with a Record loop: record outputs with evidence, review deviations, upgrade criteria, stop at the plateau.
@@ -52,7 +52,7 @@ I am looking for failure stories: when did the gate help, and when did it just a
 **Title:** Your AI agent shouldn't start by coding: a delivery gate for agent work
 
 1. The failure mode: confident output before the problem is pinned down.
-2. The gate: six deliverables and five alignment checks.
+2. The gate: five deliverables, the weakest ring, a 15+1 six-ring card table and five alignment checks.
 3. The loop: Record → deviations → upgraded criteria → plateau stop.
 4. What the package includes: templates, platform rules, case study, evidence.
 5. What is not proven: single day, self-assessed, limited platform/model coverage.

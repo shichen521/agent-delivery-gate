@@ -65,7 +65,7 @@
 
 ## 4 · Three-step selection
 
-1. Pass the gate: split the problem → fix the problem definition + acceptance metric (`AGENTS.md` "Work / process methodology (delivery gate)" items 1–3).
+1. Pass the gate: fix the problem definition, boundaries, return metric, acceptance ruler and open questions (`AGENTS.md` "Work / process methodology (delivery gate · 15+1 six-ring flow)" item 1).
 2. Find the weakest ring: which of the six rings (Trigger → Gather → Process → Verify → Deliver → Record) is thinnest.
 3. Pick a set: first use the J01 hard split to choose the group, then pick the set whose variant cards match the weakest ring; after the run, review with the Record loop and decide: keep / switch / narrow the candidate pool.
 
