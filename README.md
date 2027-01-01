@@ -7,7 +7,7 @@ A lightweight, cross-agent workflow that turns "go build this" into frozen deliv
 > Practical docs, not a framework. Copy two templates, paste one rule set into your agent platform, and try it on your next non-trivial task.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.3.0-60a5fa.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.4.0-60a5fa.svg)](CHANGELOG.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b.svg)](CONTRIBUTING.md)
 
 ![Delivery Gate workflow](assets/delivery-gate-flow.svg)
@@ -106,6 +106,8 @@ The real redacted example — including acceptance evidence, deviations and upgr
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE) | Issue forms for case studies, platform adaptations and counterexamples |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history |
 | [`CITATION.cff`](CITATION.cff) | Citation metadata for using or adapting the workflow |
+| [`tools/agent_config_audit.py`](tools/agent_config_audit.py) | Companion audit script: 36 stdlib-only assertions over local agent model configs (+ fixture tests) |
+| [`docs/companion-audit-tools.md`](docs/companion-audit-tools.md) | What the companion audit script checks, usage, scope and limits |
 | [`LICENSE`](LICENSE) | MIT license |
 
 ## Use it in 60 seconds
@@ -159,7 +161,7 @@ Open an Issue with a counterexample, a failed run, an adapted template or a plat
 
 ## Release and citation
 
-- **Version:** v0.3.0 (2027-01-01) — see [`CHANGELOG.md`](CHANGELOG.md).
+- **Version:** v0.4.0 (2027-01-01) — see [`CHANGELOG.md`](CHANGELOG.md).
 - **Citation:** use [`CITATION.cff`](CITATION.cff) or cite `shichen521 (2026), Delivery Gate, https://github.com/shichen521/agent-delivery-gate`.
 - **License:** MIT — see [`LICENSE`](LICENSE).
 

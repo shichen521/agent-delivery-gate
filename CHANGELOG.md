@@ -3,6 +3,13 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2027-01-01
+
+### Added
+
+- Companion tooling: `tools/agent_config_audit.py` (36 checks, stdlib only) and `tools/test_agent_config_audit.py` (9 fixture tests), documented in `docs/companion-audit-tools.md`.
+- README contents table links both; version bumped to 0.4.0.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added
