@@ -4,7 +4,7 @@ title: "Delivery Gate: a cross-agent workflow for planning, executing and review
 type: software
 authors:
   - name: "shichen521"
-version: "0.4.4"
+version: "0.4.5"
 date-released: 2027-01-01
 url: "https://github.com/shichen521/agent-delivery-gate"
 repository-code: "https://github.com/shichen521/agent-delivery-gate"

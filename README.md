@@ -7,7 +7,7 @@ A lightweight, cross-agent workflow that turns "go build this" into frozen deliv
 > Practical docs, not a framework. Copy two templates, paste one rule set into your agent platform, and try it on your next non-trivial task.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.4.4-60a5fa.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.4.5-60a5fa.svg)](CHANGELOG.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b.svg)](CONTRIBUTING.md)
 
 ![Delivery Gate workflow](assets/delivery-gate-flow.svg)
@@ -94,6 +94,7 @@ The real redacted example — including acceptance evidence, deviations and upgr
 | [`templates/gate-template.md`](templates/gate-template.md) | A copy-paste gate to fill before acting |
 | [`templates/global-rules-template.md`](templates/global-rules-template.md) | A copy-paste global rule set for your platform |
 | [`docs/record-20261230.md`](docs/record-20261230.md) | One complete, redacted Record-loop example with numbers and evidence |
+| [`docs/record-20270101.md`](docs/record-20270101.md) | Companion audit close-out: 36/36, 14 history points, STOP, and upstream skill slim-down v2.12.0 |
 | [`docs/13-sets-detail.md`](docs/13-sets-detail.md) | Case study: 13 candidate "skeleton" configurations across six workflow rings |
 | [`docs/13-sets-variant-table.md`](docs/13-sets-variant-table.md) | The 13-set comparison table with the J01 hard split and tie-break note |
 | [`docs/pending-card-draft.md`](docs/pending-card-draft.md) | A five-part distilled lesson card (draft; approval left to the human) |
@@ -162,7 +163,7 @@ Open an Issue with a counterexample, a failed run, an adapted template or a plat
 
 ## Release and citation
 
-- **Version:** v0.4.4 (2027-01-01) — see [`CHANGELOG.md`](CHANGELOG.md).
+- **Version:** v0.4.5 (2027-01-01) — see [`CHANGELOG.md`](CHANGELOG.md).
 - **Citation:** use [`CITATION.cff`](CITATION.cff) or cite `shichen521 (2026), Delivery Gate, https://github.com/shichen521/agent-delivery-gate`.
 - **License:** MIT — see [`LICENSE`](LICENSE).
 

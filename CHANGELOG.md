@@ -3,6 +3,12 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.5] - 2027-01-01
+
+### Added
+
+- `docs/record-20270101.md`: platform-period close-out of the companion audit — 36/36 assertions, 14 history points, plateau `DECISION: STOP`, and upstream skill slim-down v2.12.0 (`SKILL.md` 21,156 → 17,264 B; scripts unchanged).
+
 ## [0.4.4] - 2027-01-01
 
 ### Added
