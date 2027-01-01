@@ -3,6 +3,12 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.4] - 2027-01-01
+
+### Added
+
+- `docs/quickstart.md`: 5-minute quickstart (fill the gate → run the audit → run fixture tests → apply the unified fail-metric stop rule → record).
+
 ## [0.4.3] - 2027-01-01
 
 ### Added
