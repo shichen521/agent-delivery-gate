@@ -27,6 +27,18 @@ def add(name, ok, detail="", hard=True):
     results.append({"check": name, "ok": bool(ok), "detail": "" if ok else str(detail)[:400], "hard": bool(hard)})
 
 
+def notify_ledger(level, title, msg, balloon_rc=-1, delivered=False):
+    """多通道通知的持久台账（气泡看不见也不丢：下次登录 --flush-notifications 补发）。"""
+    try:
+        STATE.mkdir(parents=True, exist_ok=True)
+        with open(STATE / "NOTIFY.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": datetime.datetime.now().isoformat(timespec="seconds"), "level": level,
+                                "title": title, "msg": msg[:300], "balloon_rc": balloon_rc,
+                                "delivered": bool(delivered)}, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
 def read(p):
     try:
         return Path(p).read_text(encoding="utf-8", errors="replace")
@@ -285,7 +297,36 @@ def main():
     ap.add_argument("--no-notify", action="store_true")
     ap.add_argument("--root", default=None)
     ap.add_argument("--notify-test", action="store_true", help="只测通知气泡（G09 验证用）")
+    ap.add_argument("--flush-notifications", action="store_true", help="补发 NOTIFY.jsonl 里未送达的通知（Startup 调用）")
     a = ap.parse_args()
+    if a.flush_notifications:
+        try:
+            nf = STATE / "NOTIFY.jsonl"
+            if not nf.exists():
+                print("no NOTIFY.jsonl"); return 0
+            rows = [json.loads(l) for l in nf.read_text(encoding="utf-8").splitlines() if l.strip()]
+            pend = [r for r in rows if not r.get("delivered")]
+            if not pend:
+                print("no pending notifications"); return 0
+            msg = " | ".join(f"{r.get('level')}: {r.get('title')}" for r in pend[:5])[:200]
+            rc = -1
+            if not a.no_notify:
+                try:
+                    ps = ("Add-Type -AssemblyName System.Windows.Forms;"
+                          "$n=New-Object System.Windows.Forms.NotifyIcon;"
+                          "$n.Icon=[System.Drawing.SystemIcons]::Warning;$n.Visible=$true;"
+                          "$n.ShowBalloonTip(5000,'agent-config-audit 补发通知'," + json.dumps(msg, ensure_ascii=False) + ",'Warning');"
+                          "Start-Sleep -Seconds 2;$n.Dispose()")
+                    rc = subprocess.run(["powershell", "-NoProfile", "-Command", ps], timeout=20, capture_output=True).returncode
+                except Exception:
+                    rc = -1
+            for r in pend:
+                r["delivered"] = True; r["flushed_rc"] = rc; r["flushed_ts"] = datetime.datetime.now().isoformat(timespec="seconds")
+            nf.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
+            print(f"flushed {len(pend)} pending notification(s) rc={rc}")
+            return 0
+        except Exception as e:
+            print("flush failed:", e); return 1
     if a.notify_test:
         try:
             ps = ("Add-Type -AssemblyName System.Windows.Forms;"
@@ -372,6 +413,11 @@ def main():
                 rec["notify_rc"] = nr.returncode
             except Exception:
                 rec["notify_rc"] = -1
+            try:
+                notify_ledger("FAIL", "agent-config-audit FAIL", "; ".join(rec["fails"]), rec.get("notify_rc", -1),
+                              delivered=(rec.get("notify_rc") == 0))
+            except Exception:
+                pass
         with open(STATE / "history.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         (STATE / "last.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")

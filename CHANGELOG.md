@@ -3,6 +3,12 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.3] - 2027-01-01
+
+### Added
+
+- `--flush-notifications` + persistent `NOTIFY.jsonl` ledger in `tools/agent_config_audit.py` (multi-channel notification fallback for headless sessions).
+
 ## [0.4.2] - 2027-01-01
 
 ### Changed
