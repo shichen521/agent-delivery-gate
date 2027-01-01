@@ -227,6 +227,102 @@
    "g_core_post": 0.15,
    "g_phys_post": 0.16,
    "why": ""
+  },
+  {
+   "lens": "可靠性数学(RBD/可用度)",
+   "g_core_pre": 0.75,
+   "g_phys_pre": 0.6,
+   "g_core_post": 0.12,
+   "g_phys_post": 0.12,
+   "why": ""
+  },
+  {
+   "lens": "信息论(熵/信噪)",
+   "g_core_pre": 0.8,
+   "g_phys_pre": 0.6,
+   "g_core_post": 0.15,
+   "g_phys_post": 0.14,
+   "why": ""
+  },
+  {
+   "lens": "密码学/密钥生命周期",
+   "g_core_pre": 0.85,
+   "g_phys_pre": 0.75,
+   "g_core_post": 0.15,
+   "g_phys_post": 0.08,
+   "why": ""
+  },
+  {
+   "lens": "数字取证(取证链)",
+   "g_core_pre": 0.7,
+   "g_phys_pre": 0.6,
+   "g_core_post": 0.15,
+   "g_phys_post": 0.15,
+   "why": ""
+  },
+  {
+   "lens": "测试工程(金字塔/变异)",
+   "g_core_pre": 0.75,
+   "g_phys_pre": 0.55,
+   "g_core_post": 0.2,
+   "g_phys_post": 0.16,
+   "why": ""
+  },
+  {
+   "lens": "SRE/SLO(error budget)",
+   "g_core_pre": 0.8,
+   "g_phys_pre": 0.6,
+   "g_core_post": 0.12,
+   "g_phys_post": 0.1,
+   "why": ""
+  },
+  {
+   "lens": "数据隐私与治理",
+   "g_core_pre": 0.5,
+   "g_phys_pre": 0.5,
+   "g_core_post": 0.15,
+   "g_phys_post": 0.12,
+   "why": ""
+  },
+  {
+   "lens": "分布式系统(一致性)",
+   "g_core_pre": 0.85,
+   "g_phys_pre": 0.8,
+   "g_core_post": 0.25,
+   "g_phys_post": 0.18,
+   "why": ""
+  },
+  {
+   "lens": "供应链与依赖治理",
+   "g_core_pre": 0.9,
+   "g_phys_pre": 0.8,
+   "g_core_post": 0.18,
+   "g_phys_post": 0.14,
+   "why": ""
+  },
+  {
+   "lens": "伦理与AI治理",
+   "g_core_pre": 0.75,
+   "g_phys_pre": 0.55,
+   "g_core_post": 0.22,
+   "g_phys_post": 0.25,
+   "why": ""
+  },
+  {
+   "lens": "技术债与可演化性",
+   "g_core_pre": 0.85,
+   "g_phys_pre": 0.6,
+   "g_core_post": 0.28,
+   "g_phys_post": 0.22,
+   "why": ""
+  },
+  {
+   "lens": "事件响应(MTTD/MTTR)",
+   "g_core_pre": 0.8,
+   "g_phys_pre": 0.65,
+   "g_core_post": 0.15,
+   "g_phys_post": 0.12,
+   "why": ""
   }
  ]
 }

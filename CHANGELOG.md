@@ -3,6 +3,13 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.5.1] - 2027-01-02
+
+### Changed
+
+- `examples/lenses.json`: 28 → **40** evaluation lenses; penalty-model mean 5.98 → 8.95 (min 7.74).
+- `docs/record-20270102.md` addendum: 19-gate evaluation loop (SBOM · privacy scan · 4 SLOs · tech-debt ledger · clock skew ≤5 s) and off-host HMAC key rotation (k001→k002).
+
 ## [0.5.0] - 2027-01-02
 
 ### Added
