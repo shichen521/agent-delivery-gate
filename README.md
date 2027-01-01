@@ -7,7 +7,7 @@ A lightweight, cross-agent workflow that turns "go build this" into frozen deliv
 > Practical docs, not a framework. Copy two templates, paste one rule set into your agent platform, and try it on your next non-trivial task.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2dd4bf.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.5.1-60a5fa.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.6.0-60a5fa.svg)](CHANGELOG.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f59e0b.svg)](CONTRIBUTING.md)
 
 ![Delivery Gate workflow](assets/delivery-gate-flow.svg)

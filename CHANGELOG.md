@@ -3,6 +3,14 @@
 All notable changes to Delivery Gate are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2027-01-02
+
+### Added
+
+- Portable manual-g CLI `tools/lens_cli.py` (+ `tools/test_lens_cli.py`, 6 tests) — list/show/set on any lenses JSON.
+- Docs: `docs/quickstart-6ring.md`, `docs/glossary.md`, `docs/eval-gates.md` (22-gate evaluation ring spec).
+- `examples/lenses.json`: 40-lens example, mean 5.98 → 8.91.
+
 ## [0.5.1] - 2027-01-02
 
 ### Changed
