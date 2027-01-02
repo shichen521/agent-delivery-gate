@@ -10,7 +10,9 @@
    "g_phys_pre": 0.35,
    "g_core_post": 0.08,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "控制论",
@@ -18,7 +20,9 @@
    "g_phys_pre": 0.45,
    "g_core_post": 0.07,
    "g_phys_post": 0.04,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "临床医学",
@@ -26,7 +30,9 @@
    "g_phys_pre": 0.35,
    "g_core_post": 0.05,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "法学",
@@ -34,7 +40,9 @@
    "g_phys_pre": 0.6,
    "g_core_post": 0.12,
    "g_phys_post": 0.06,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "会计",
@@ -42,7 +50,9 @@
    "g_phys_pre": 0.55,
    "g_core_post": 0.12,
    "g_phys_post": 0.08,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "军事",
@@ -50,7 +60,9 @@
    "g_phys_pre": 0.5,
    "g_core_post": 0.1,
    "g_phys_post": 0.05,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "生态学",
@@ -58,7 +70,9 @@
    "g_phys_pre": 0.65,
    "g_core_post": 0.1,
    "g_phys_post": 0.03,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "心理学",
@@ -66,7 +80,9 @@
    "g_phys_pre": 0.55,
    "g_core_post": 0.06,
    "g_phys_post": 0.03,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "经济学",
@@ -74,7 +90,9 @@
    "g_phys_pre": 0.25,
    "g_core_post": 0.08,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "情报学",
@@ -82,7 +100,9 @@
    "g_phys_pre": 0.3,
    "g_core_post": 0.08,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "认识论",
@@ -90,7 +110,9 @@
    "g_phys_pre": 0.3,
    "g_core_post": 0.08,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "精算/风险",
@@ -98,7 +120,9 @@
    "g_phys_pre": 0.65,
    "g_core_post": 0.1,
    "g_phys_post": 0.03,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "管理学",
@@ -106,7 +130,9 @@
    "g_phys_pre": 0.35,
    "g_core_post": 0.1,
    "g_phys_post": 0.12,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "博弈论/机制",
@@ -114,7 +140,9 @@
    "g_phys_pre": 0.45,
    "g_core_post": 0.08,
    "g_phys_post": 0.08,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "RAMS",
@@ -122,7 +150,9 @@
    "g_phys_pre": 0.4,
    "g_core_post": 0.1,
    "g_phys_post": 0.05,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "软件度量",
@@ -130,7 +160,9 @@
    "g_phys_pre": 0.45,
    "g_core_post": 0.12,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "人因工程",
@@ -138,7 +170,9 @@
    "g_phys_pre": 0.4,
    "g_core_post": 0.07,
    "g_phys_post": 0.04,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "可视化",
@@ -146,7 +180,9 @@
    "g_phys_pre": 0.5,
    "g_core_post": 0.1,
    "g_phys_post": 0.12,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "档案学",
@@ -154,7 +190,9 @@
    "g_phys_pre": 0.4,
    "g_core_post": 0.06,
    "g_phys_post": 0.08,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "语用学",
@@ -162,7 +200,9 @@
    "g_phys_pre": 0.45,
    "g_core_post": 0.15,
    "g_phys_post": 0.16,
-   "why": ""
+   "why": "六环弱项补齐-二",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "韧性工程",
@@ -170,7 +210,9 @@
    "g_phys_pre": 0.4,
    "g_core_post": 0.08,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "威胁建模",
@@ -178,7 +220,9 @@
    "g_phys_pre": 0.55,
    "g_core_post": 0.1,
    "g_phys_post": 0.08,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "数理统计",
@@ -186,7 +230,9 @@
    "g_phys_pre": 0.4,
    "g_core_post": 0.12,
    "g_phys_post": 0.12,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "形式化",
@@ -194,7 +240,9 @@
    "g_phys_pre": 0.55,
    "g_core_post": 0.1,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "排队论",
@@ -202,7 +250,9 @@
    "g_phys_pre": 0.4,
    "g_core_post": 0.06,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "复杂网络",
@@ -210,7 +260,9 @@
    "g_phys_pre": 0.55,
    "g_core_post": 0.1,
    "g_phys_post": 0.05,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "UX",
@@ -218,7 +270,9 @@
    "g_phys_pre": 0.35,
    "g_core_post": 0.08,
    "g_phys_post": 0.04,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "STS/社会学",
@@ -226,7 +280,9 @@
    "g_phys_pre": 0.45,
    "g_core_post": 0.15,
    "g_phys_post": 0.16,
-   "why": ""
+   "why": "六环弱项补齐-二",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "可靠性数学(RBD/可用度)",
@@ -234,7 +290,9 @@
    "g_phys_pre": 0.6,
    "g_core_post": 0.12,
    "g_phys_post": 0.12,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "信息论(熵/信噪)",
@@ -242,7 +300,9 @@
    "g_phys_pre": 0.6,
    "g_core_post": 0.15,
    "g_phys_post": 0.14,
-   "why": ""
+   "why": "六环弱项补齐-二",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "密码学/密钥生命周期",
@@ -250,7 +310,9 @@
    "g_phys_pre": 0.75,
    "g_core_post": 0.15,
    "g_phys_post": 0.08,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "数字取证(取证链)",
@@ -258,7 +320,9 @@
    "g_phys_pre": 0.6,
    "g_core_post": 0.15,
    "g_phys_post": 0.15,
-   "why": ""
+   "why": "六环弱项补齐-二",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "测试工程(金字塔/变异)",
@@ -266,7 +330,9 @@
    "g_phys_pre": 0.55,
    "g_core_post": 0.2,
    "g_phys_post": 0.16,
-   "why": ""
+   "why": "六环弱项补齐-二",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "SRE/SLO(error budget)",
@@ -274,7 +340,9 @@
    "g_phys_pre": 0.6,
    "g_core_post": 0.12,
    "g_phys_post": 0.1,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "数据隐私与治理",
@@ -282,7 +350,9 @@
    "g_phys_pre": 0.5,
    "g_core_post": 0.15,
    "g_phys_post": 0.12,
-   "why": ""
+   "why": " [auto-prefill-unreviewed]",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "分布式系统(一致性)",
@@ -290,7 +360,9 @@
    "g_phys_pre": 0.8,
    "g_core_post": 0.25,
    "g_phys_post": 0.18,
-   "why": ""
+   "why": "六环弱项补齐-二",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "供应链与依赖治理",
@@ -298,7 +370,9 @@
    "g_phys_pre": 0.8,
    "g_core_post": 0.18,
    "g_phys_post": 0.14,
-   "why": ""
+   "why": "依赖/素材清单+许可",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "伦理与AI治理",
@@ -306,7 +380,9 @@
    "g_phys_pre": 0.55,
    "g_core_post": 0.22,
    "g_phys_post": 0.25,
-   "why": ""
+   "why": "伦理声明+不分发红线",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "技术债与可演化性",
@@ -314,7 +390,9 @@
    "g_phys_pre": 0.6,
    "g_core_post": 0.28,
    "g_phys_post": 0.22,
-   "why": ""
+   "why": "六环弱项补齐-台账",
+   "g_core": 0.5,
+   "g_phys": 0.5
   },
   {
    "lens": "事件响应(MTTD/MTTR)",
@@ -322,7 +400,9 @@
    "g_phys_pre": 0.65,
    "g_core_post": 0.15,
    "g_phys_post": 0.12,
-   "why": ""
+   "why": "事件响应表",
+   "g_core": 0.5,
+   "g_phys": 0.5
   }
  ]
 }
